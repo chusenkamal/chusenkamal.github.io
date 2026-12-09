@@ -23,7 +23,7 @@
 :root{--paper:#F2F3F7;--card:#FFFFFF;--ink:#14152B;--soft:#555872;--line:#D8DAE6;--cobalt:#2E4BF0;--cobalt-ink:#1F37C9;--mint:#0E9F75;--night:#1A1238;--lilac:#C9B8FF;--pink:#E85F9C}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:radial-gradient(1200px 700px at 85% -10%,#E4E0FF 0%,transparent 60%),radial-gradient(900px 600px at -10% 20%,#DDF3EC 0%,transparent 55%),radial-gradient(900px 700px at 60% 60%,#FCE7F1 0%,transparent 60%),var(--paper);background-attachment:fixed;color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.02;text-wrap:balance}
 h2{font-size:clamp(34px,5vw,60px);font-weight:750;font-stretch:80%;letter-spacing:-.02em}
 h3{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
@@ -36,7 +36,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 70%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:26px;height:64px}
 .brand{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto;letter-spacing:-.01em}
 nav a.l{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px}
@@ -49,7 +49,7 @@ nav .btn{min-height:40px;padding:0 16px}
 @media(max-width:760px){nav a.l{display:none}}
 
 /* hero */
-.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
+.hero{position:relative;isolation:isolate;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
 .who{display:flex;align-items:center;gap:12px;margin-bottom:28px;font-size:15px;color:var(--soft)}
 .who .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px color-mix(in srgb,var(--mint) 20%,transparent)}
 .lens{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:34px}
@@ -69,6 +69,8 @@ nav .btn{min-height:40px;padding:0 16px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 @media(max-width:860px){.hero .row{grid-template-columns:1fr}.hero h1{min-height:0}}
 
+#bubbles{position:absolute;inset:0;width:100%;height:100%;z-index:-1;cursor:default}
+.hint{font-size:13.5px;color:var(--soft);margin-top:18px}
 /* evidence highlight driven by the lens */
 [data-for]{transition:opacity .3s ease}
 body.focus [data-for]:not(.on){opacity:.38}
@@ -106,6 +108,39 @@ body.focus .on .tag.match{background:var(--cobalt);color:#fff}
 .shipped::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 @media(max-width:860px){.pair{grid-template-columns:1fr}.app{grid-template-columns:1fr}}
 .more{margin-top:18px;padding:20px 24px;border:1.5px dashed var(--line);border-radius:18px;color:var(--soft);font-size:15.5px}
+
+/* projects v3 */
+.work{padding-bottom:clamp(40px,6vw,80px)}
+.proj{margin-top:0;padding-block:clamp(40px,5vw,72px);position:relative}
+.proj .wrap{position:relative}
+.p-coudle{margin-top:clamp(36px,4vw,56px)!important;background:linear-gradient(160deg,#1A1238,#2B1D5C);color:#EFEAFF}
+.p-cine{background:linear-gradient(160deg,#17161C,#2A2530);color:#F3EEE4}
+.p-locab{background:linear-gradient(160deg,#0B5A4C,#0E6A5B);color:#EAF5F1}
+.phead{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.picon{width:72px;height:72px;border-radius:18px;flex:none;object-fit:cover;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.cineicon{background:linear-gradient(150deg,#1B1B1F,#3A3340);box-shadow:inset 0 0 0 3px #E8B64C;display:grid;place-items:center}
+.cineicon::after{content:"";width:22px;height:22px;border-radius:50%;background:#E8B64C}
+.locabicon{background:#F1F1E9;color:#0E6A5B;display:grid;place-items:center;font:800 34px "Bricolage Grotesque"}
+.proj .kind{font-size:15px;opacity:.75;margin:0 0 4px}
+.proj h3{font-size:clamp(40px,5vw,64px);font-weight:800;font-stretch:82%;letter-spacing:-.02em;line-height:1}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,64px);align-items:start}
+.pitch{font-size:clamp(18px,1.6vw,20px);line-height:1.55;opacity:.92;max-width:52ch}
+.proj h4{font:600 15px "Instrument Sans";opacity:.7;margin:22px 0 8px}
+.proj ul{margin:0;padding-left:18px;font-size:15.5px;max-width:56ch}
+.proj li{margin-bottom:6px}
+.proj .tag{background:rgba(255,255,255,.12);color:inherit}
+.proj .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.proj .btn{background:#fff;color:#14152B}.proj .btn:hover{background:var(--pink);color:#fff}
+.proj .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.pmedia{display:flex;flex-direction:column;gap:18px}
+.vid{margin:0;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1)}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.vid figcaption{font-size:14px;padding:10px 14px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.8)}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+.rail img{scroll-snap-align:start;flex:none;height:auto;display:block;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.rail.tablet img{width:min(80%,520px)}
+.rail.phone img{width:min(42%,210px);border-radius:22px}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}.rail.phone img{width:46%}}
 
 /* process */
 .proc{background:var(--ink);color:#ECEDF7}
@@ -165,7 +200,7 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
   <a class="btn" href="#contact">Contact</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top"><canvas id="bubbles" aria-hidden="true"></canvas><div class="wrap" style="position:relative">
   <p class="who"><span class="dot" aria-hidden="true"></span>Apple Developer Academy Jakarta, 2026 cohort. Open to work.</p>
   <div class="lens" role="group" aria-label="Choose the role you are hiring for">
     <span>I'm hiring for</span>
@@ -181,59 +216,112 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
       <p class="sum swap" id="s">I'm Chusen. I took 6 iOS apps from user research to working product and shipped 3 to the App Store. Before that I studied Islamic economics and sold banking products at BNI, so I think about users and about the business.</p>
       <div class="cta"><a class="btn" href="coudle.html">Read the Coudle case study</a><a class="btn line" href="mailto:kamaludinchusen@gmail.com">Email me</a></div>
     </div>
-    <ul class="proof swap" id="p" aria-live="polite"></ul>
+    <div><ul class="proof swap" id="p" aria-live="polite"></ul><p class="hint" id="hint">Move your cursor through the bubbles, or tap one to pop it.</p></div>
   </div>
 </div></header>
 
 <section class="work" id="work"><div class="wrap">
-  <h2>Apps I've shipped to the App Store</h2>
-  <p class="intro" style="margin-top:18px">Three of my six Academy apps are live. Each one started with interviews, not with a feature list.</p>
+  <h2>Apps I've shipped</h2>
+  <p class="intro" style="margin-top:18px">Three of my six Academy apps went all the way to App Review. Each one started with a real problem, not with a feature list. Watch the demos, swipe the screens.</p>
+</div>
 
-  <article class="coudle" data-for="pm ux data">
-    <div class="shots">
-      <img src="img/home.jpg" width="1400" height="1050" alt="Coudle home screen on iPad: Hi, my favorite couple! with Draw together right now and recent drawings.">
-      <img src="img/canvas.jpg" width="1400" height="1050" loading="lazy" alt="Coudle shared drawing canvas with brush tools.">
-      <img src="img/musicbox.jpg" width="1400" height="1050" loading="lazy" alt="Coudle Music Box with drawings hanging on a string of lights.">
-    </div>
-    <div class="b">
-      <p class="kind">Team project · iPad · Sep to Nov 2026</p>
-      <h3>Coudle, drawing together for long-distance couples</h3>
-      <p>Couples draw on one live canvas over FaceTime and SharePlay, and their drawings become a song they keep.</p>
+<article class="proj p-coudle" id="coudle" data-for="pm ux data"><div class="wrap">
+  <div class="phead">
+    <img class="picon" src="img/icon.jpg" width="72" height="72" alt="">
+    <div><p class="kind">Team project · iPad · Sep to Nov 2026</p><h3>Coudle</h3></div>
+  </div>
+  <div class="pgrid">
+    <div class="ptext">
+      <p class="pitch">Long-distance couples can call every day but rarely do something together. Coudle lets them draw on one live canvas over FaceTime and SharePlay, and turns their drawings into a song they keep.</p>
+      <h4>My part</h4>
       <ul>
         <li>Reworked a rejected first concept into one evidence-backed feature</li>
         <li>Led desk research across 12 studies and the research synthesis</li>
-        <li>Wrote every word in the app and the demo storyboard</li>
+        <li>Wrote every word in the app, plus the demo storyboard</li>
         <li>Ran the launch Instagram: 15K+ impressions in the first month</li>
       </ul>
       <div class="tagset"><span class="tag match" data-t="pm">Scope decisions</span><span class="tag match" data-t="ux">Research &amp; UX writing</span><span class="tag match" data-t="data">Evidence synthesis</span></div>
-      <div class="acts" style="margin-top:22px"><a class="btn" href="coudle.html">Read the case study</a><a class="btn line" href="https://apps.apple.com/id/app/coudle-couples-drawing-app/id6832904619">App Store</a></div>
+      <div class="acts"><a class="btn" href="coudle.html">Read the case study</a><a class="btn line" href="https://apps.apple.com/id/app/coudle-couples-drawing-app/id6832904619">App Store</a></div>
     </div>
-  </article>
-
-  <div class="pair">
-    <article class="app" data-for="pm ux">
-      <div class="icon cine" aria-hidden="true"></div>
-      <div>
-        <p class="kind">Solo project · iPhone · Apr to May 2026</p>
-        <h3>CineLog</h3>
-        <p>A movie and TV diary for people who lose track of what they've watched. I owned all of it: the problem, the design, the SwiftUI build and the App Store release.</p>
-        <span class="shipped">On the App Store</span>
-        <div class="tagset"><span class="tag match" data-t="pm">End-to-end ownership</span><span class="tag match" data-t="ux">Flows &amp; build</span></div>
+    <div class="pmedia">
+      <!--VIDEO:coudle-->
+      <div class="rail tablet" tabindex="0" aria-label="Coudle screens, scroll sideways">
+        <img src="img/home.jpg" width="1400" height="1050" alt="Coudle home: Draw together right now, an upcoming Draw Date and recent drawings." loading="lazy">
+        <img src="img/canvas.jpg" width="1400" height="1050" alt="Shared drawing canvas with brush tools." loading="lazy">
+        <img src="img/song.jpg" width="1400" height="1050" alt="Song screen: You two just wrote a song." loading="lazy">
+        <img src="img/musicbox.jpg" width="1400" height="1050" alt="Music Box with drawings hanging on a string of lights." loading="lazy">
       </div>
-    </article>
-    <article class="app" data-for="pm ux">
-      <div class="icon locab" aria-hidden="true">L</div>
-      <div>
-        <p class="kind">Personal project · iPhone · Nov 2026</p>
-        <h3>Locab</h3>
-        <p>Locks social apps until you pass a quick English vocabulary quiz, for Indonesians preparing for TOEFL, IELTS or daily English. After testing it on myself I added vocab packs per mode, one-field word entry and a learn mode.</p>
-        <span class="shipped">On the App Store</span>
-        <div class="tagset"><span class="tag match" data-t="pm">Problem framing</span><span class="tag match" data-t="ux">Iteration</span></div>
-      </div>
-    </article>
+    </div>
   </div>
-  <p class="more">Three more Academy apps were built in cross-functional teams, each taken from interviews to a working SwiftUI build.</p>
-</div></section>
+</div></article>
+
+<article class="proj p-cine" id="cinelog" data-for="pm ux"><div class="wrap">
+  <div class="phead">
+    <!--ICON:cinelog--><div class="picon cineicon" aria-hidden="true"></div>
+    <div><p class="kind">Solo project · iPhone · Apr to May 2026, v1.1 in Nov 2026</p><h3>CineLog</h3></div>
+  </div>
+  <div class="pgrid">
+    <div class="ptext">
+      <p class="pitch">A movie and TV diary for people who forget what they watched and never know what to watch next. I owned all of it: the problem, the design, the SwiftUI build and the App Store release.</p>
+      <h4>What it does</h4>
+      <ul>
+        <li><b>Surprise Me</b> picks something to watch when you can't decide</li>
+        <li>Log a film in seconds, and log series episode by episode</li>
+        <li>A diary of everything you watched, with your ratings</li>
+        <li>Discover what's trending, with posters cached so it stays fast</li>
+      </ul>
+      <h4>Decisions I made</h4>
+      <ul>
+        <li>Kept the MVP to logging, ratings and a diary, and left social features out</li>
+        <li>In v1.1, opened Surprise Me to everyone, added onboarding and support back to iOS 18</li>
+      </ul>
+      <div class="tagset"><span class="tag match" data-t="pm">End-to-end ownership</span><span class="tag match" data-t="ux">Flows &amp; build</span></div>
+    </div>
+    <div class="pmedia">
+      <!--VIDEO:cinelog-->
+      <!--RAIL:cinelog-->
+    </div>
+  </div>
+</div></article>
+
+<article class="proj p-locab" id="locab" data-for="pm ux"><div class="wrap">
+  <div class="phead">
+    <!--ICON:locab--><div class="picon locabicon" aria-hidden="true">L</div>
+    <div><p class="kind">Personal project · iPhone · Nov 2026</p><h3>Locab</h3></div>
+  </div>
+  <div class="pgrid">
+    <div class="ptext">
+      <p class="pitch">Want to scroll? Learn a few words first. Locab blocks distracting apps during your focus hours. Opening one early costs English vocabulary, and the earlier you break the block, the more words it costs. Built for Indonesians preparing for TOEFL, IELTS or daily English.</p>
+      <h4>Principles I designed by</h4>
+      <ul>
+        <li><b>Learning is the price, not a toll booth.</b> Every question makes you recall the answer, and mature words must be typed.</li>
+        <li><b>Walking away is a win.</b> Closing a blocked app is counted as an urge resisted.</li>
+        <li><b>Never shame.</b> "Not yet" instead of "Wrong", and no streaks that reset to zero.</li>
+      </ul>
+      <h4>Under the hood</h4>
+      <ul>
+        <li>Screen Time APIs with a shield, schedule and focus credits</li>
+        <li>Spaced repetition (SM-2), graded reading, audio and word partners</li>
+      </ul>
+      <div class="tagset"><span class="tag match" data-t="pm">Problem framing</span><span class="tag match" data-t="ux">Behaviour design</span></div>
+    </div>
+    <div class="pmedia">
+      <!--VIDEO:locab-->
+      <div class="rail phone" tabindex="0" aria-label="Locab screens, scroll sideways">
+        <img src="img/locab/unlock.jpg" width="414" height="900" alt="Want to scroll? Learn a few words first. 5 words to unlock 15 minutes." loading="lazy">
+        <img src="img/locab/feedback.jpg" width="414" height="900" alt="Every word, fully explained: meaning, pronunciation, example and collocations." loading="lazy">
+        <img src="img/locab/build.jpg" width="414" height="900" alt="Build real sentences from Indonesian translations." loading="lazy">
+        <img src="img/locab/reading.jpg" width="414" height="900" alt="Graded reading: tap any word to see its meaning." loading="lazy">
+        <img src="img/locab/learn.jpg" width="414" height="900" alt="Learn tab: today's session, word partners and reading." loading="lazy">
+        <img src="img/locab/stats.jpg" width="414" height="900" alt="Stats: words learned, days practised, urges resisted and time saved." loading="lazy">
+      </div>
+    </div>
+  </div>
+</div></article>
+
+<div class="wrap"><p class="more">Three more Academy apps were built in cross-functional teams, each taken from interviews to a working SwiftUI build.</p></div>
+</section>
+
 
 <section class="proc" id="process" data-for="pm ux data"><div class="wrap">
   <h2 style="max-width:18ch">How a rejected idea became a shipped app</h2>
@@ -325,5 +413,42 @@ fill('all');
 const start=location.hash.slice(1);if(L[start]&&start!=='all')apply(start);
 }
 </script>
+<script>
+{
+const cv=document.getElementById('bubbles'),hero=document.getElementById('top'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COLS=[[201,184,255],[232,95,156],[232,182,76],[14,159,117],[46,75,240]];
+let W=0,H=0,dpr=1,B=[],P=[],mx=-999,my=-999,run=true;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function make(y){const r=rnd(W<700?14:22,W<700?48:92);return{x:rnd(r,W-r),y:y??rnd(r,H-r),r,vx:rnd(-.15,.15),vy:rnd(-.35,-.12),c:COLS[Math.floor(Math.random()*COLS.length)],ph:rnd(0,6.28),s:1}}
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(15,Math.max(8,W*H/95000)));while(B.length<n)B.push(make());B.length=n}
+function bubble(b){const [r,g,bl]=b.c,R=b.r*b.s;const gr=ctx.createRadialGradient(b.x-R*.35,b.y-R*.4,R*.1,b.x,b.y,R);
+gr.addColorStop(0,`rgba(255,255,255,.45)`);gr.addColorStop(.5,`rgba(${r},${g},${bl},.08)`);gr.addColorStop(1,`rgba(${r},${g},${bl},.22)`);
+ctx.beginPath();ctx.arc(b.x,b.y,R,0,6.283);ctx.fillStyle=gr;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=`rgba(${r},${g},${bl},.35)`;ctx.stroke();
+ctx.beginPath();ctx.ellipse(b.x-R*.38,b.y-R*.42,R*.18,R*.1,-.6,0,6.283);ctx.fillStyle='rgba(255,255,255,.65)';ctx.fill()}
+function step(){ctx.clearRect(0,0,W,H);
+for(const b of B){b.ph+=.01;b.x+=b.vx+Math.sin(b.ph)*.25;b.y+=b.vy;
+ const dx=b.x-mx,dy=b.y-my,d=Math.hypot(dx,dy),lim=b.r+90;
+ if(d<lim&&d>0){const f=(lim-d)/lim*2.2;b.x+=dx/d*f;b.y+=dy/d*f}
+ if(b.s<1)b.s=Math.min(1,b.s+.03);
+ if(b.y<-b.r)Object.assign(b,make(H+b.r),{s:.2});
+ if(b.x<-b.r)b.x=W+b.r;if(b.x>W+b.r)b.x=-b.r;bubble(b)}
+P=P.filter(p=>p.l>0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.l-=.025;ctx.globalAlpha=Math.max(0,p.l);ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle=`rgb(${p.c})`;ctx.fill();ctx.globalAlpha=1}
+if(run&&!reduce)requestAnimationFrame(step)}
+function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+hero.addEventListener('pointermove',e=>{[mx,my]=pos(e)});
+hero.addEventListener('pointerleave',()=>{mx=my=-999});
+hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const[x,y]=pos(e);
+ let hit=-1,best=1e9;B.forEach((b,i)=>{const d=Math.hypot(b.x-x,b.y-y);if(d<b.r*b.s+12&&d<best){best=d;hit=i}});
+ if(hit<0)return;const b=B[hit];for(let k=0;k<14;k++){const a=k/14*6.283;P.push({x:b.x+Math.cos(a)*b.r,y:b.y+Math.sin(a)*b.r,vx:Math.cos(a)*rnd(1,3),vy:Math.sin(a)*rnd(1,3)-1,r:rnd(1.5,3.5),l:1,c:b.c.join(',')})}
+ B[hit]=Object.assign(make(H+60),{s:.2});
+ const h=document.getElementById('hint');if(h)h.textContent='Pop! There are always more.';
+ if(reduce)step()});
+new ResizeObserver(()=>{size();if(reduce)step()}).observe(hero);
+new IntersectionObserver(([en])=>{const was=run;run=en.isIntersecting;if(run&&!was&&!reduce)requestAnimationFrame(step)}).observe(hero);
+size();step();
+}
+</script>
 </body>
+
 </html>
