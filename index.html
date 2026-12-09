@@ -49,7 +49,7 @@ nav .btn{min-height:40px;padding:0 16px}
 @media(max-width:760px){nav a.l{display:none}}
 
 /* hero */
-.hero{position:relative;isolation:isolate;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
+.hero{position:relative;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
 .who{display:flex;align-items:center;gap:12px;margin-bottom:28px;font-size:15px;color:var(--soft)}
 .who .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px color-mix(in srgb,var(--mint) 20%,transparent)}
 .lens{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:34px}
@@ -69,7 +69,7 @@ nav .btn{min-height:40px;padding:0 16px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 @media(max-width:860px){.hero .row{grid-template-columns:1fr}.hero h1{min-height:0}}
 
-#bubbles{position:absolute;inset:0;width:100%;height:100%;z-index:-1;cursor:default}
+#bubbles{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
 .hint{font-size:13.5px;color:var(--soft);margin-top:18px}
 /* evidence highlight driven by the lens */
 [data-for]{transition:opacity .3s ease}
@@ -110,10 +110,10 @@ body.focus .on .tag.match{background:var(--cobalt);color:#fff}
 .more{margin-top:18px;padding:20px 24px;border:1.5px dashed var(--line);border-radius:18px;color:var(--soft);font-size:15.5px}
 
 /* projects v3 */
-.work{padding-bottom:clamp(40px,6vw,80px)}
+.work{padding-bottom:0}
 .proj{margin-top:0;padding-block:clamp(40px,5vw,72px);position:relative}
 .proj .wrap{position:relative}
-.p-coudle{margin-top:clamp(36px,4vw,56px)!important;background:linear-gradient(160deg,#1A1238,#2B1D5C);color:#EFEAFF}
+.p-coudle{background:linear-gradient(160deg,#1A1238,#2B1D5C);color:#EFEAFF}
 .p-cine{background:linear-gradient(160deg,#17161C,#2A2530);color:#F3EEE4}
 .p-locab{background:linear-gradient(160deg,#0B5A4C,#0E6A5B);color:#EAF5F1}
 .phead{display:flex;align-items:center;gap:18px;margin-bottom:28px}
@@ -142,6 +142,15 @@ body.focus .on .tag.match{background:var(--cobalt);color:#fff}
 .rail.phone img{width:min(42%,210px);border-radius:22px}
 @media(max-width:900px){.pgrid{grid-template-columns:1fr}.rail.phone img{width:46%}}
 
+
+.fade{height:clamp(120px,14vw,200px);pointer-events:none}
+.fade.to-coudle{background:linear-gradient(to bottom,rgba(26,18,56,0),rgba(26,18,56,.35) 45%,#1A1238)}
+.fade.to-paper{background:linear-gradient(to bottom,#14152B,rgba(20,21,43,.6) 50%,rgba(20,21,43,0))}
+.p-coudle{background:linear-gradient(180deg,#1A1238 0%,#251a52 60%,#221b33 100%)!important}
+.p-cine{background:linear-gradient(180deg,#221b33 0%,#1d1b22 25%,#2A2530 75%,#183c37 100%)!important}
+.p-locab{background:linear-gradient(180deg,#183c37 0%,#0B5A4C 18%,#0E6A5B 70%,#14152B 100%)!important}
+.dark{background:#14152B;color:#A9ABC6}
+.dark .more{border-color:#34365C;color:#A9ABC6;margin:0}
 /* process */
 .proc{background:var(--ink);color:#ECEDF7}
 .proc .intro{color:#A9ABC6}
@@ -200,7 +209,8 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
   <a class="btn" href="#contact">Contact</a>
 </div></nav>
 
-<header class="hero" id="top"><canvas id="bubbles" aria-hidden="true"></canvas><div class="wrap" style="position:relative">
+<canvas id="bubbles" aria-hidden="true"></canvas>
+<header class="hero" id="top"><div class="wrap" style="position:relative">
   <p class="who"><span class="dot" aria-hidden="true"></span>Apple Developer Academy Jakarta, 2026 cohort. Open to work.</p>
   <div class="lens" role="group" aria-label="Choose the role you are hiring for">
     <span>I'm hiring for</span>
@@ -225,6 +235,7 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
   <p class="intro" style="margin-top:18px">Three of my six Academy apps are live on the App Store. Each one started with a real problem, not with a feature list. Watch the demos, swipe the screens.</p>
 </div>
 
+<div class="fade to-coudle" aria-hidden="true"></div>
 <article class="proj p-coudle" id="coudle" data-for="pm ux data"><div class="wrap">
   <div class="phead">
     <img class="picon" src="img/icon.jpg" width="72" height="72" alt="">
@@ -319,11 +330,11 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
   </div>
 </div></article>
 
-<div class="wrap"><p class="more">Three more Academy apps were built in cross-functional teams, each taken from interviews to a working SwiftUI build.</p></div>
+<div class="dark"><div class="wrap"><p class="more">Three more Academy apps were built in cross-functional teams, each taken from interviews to a working SwiftUI build.</p></div></div>
 </section>
 
 
-<section class="proc" id="process" data-for="pm ux data"><div class="wrap">
+<section class="proc" id="process" style="padding-top:clamp(48px,6vw,88px)" data-for="pm ux data"><div class="wrap">
   <h2 style="max-width:18ch">How a rejected idea became a shipped app</h2>
   <p class="intro" style="margin-top:18px">Coudle's first concept was turned down at review because the evidence was weak. This is what we did next, and how I work on every project.</p>
   <ol class="steps">
@@ -335,8 +346,9 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
   </ol>
   <blockquote>I learned to drop features I liked when the evidence was weak.<cite>What Coudle taught me</cite></blockquote>
 </div></section>
+<div class="fade to-paper" aria-hidden="true"></div>
 
-<section id="experience"><div class="wrap">
+<section id="experience" style="padding-top:clamp(24px,4vw,56px)"><div class="wrap">
   <h2>Where I've worked</h2>
   <div class="xp">
     <ol class="jobs">
@@ -415,37 +427,57 @@ const start=location.hash.slice(1);if(L[start]&&start!=='all')apply(start);
 </script>
 <script>
 {
-const cv=document.getElementById('bubbles'),hero=document.getElementById('top'),ctx=cv.getContext('2d');
+const cv=document.getElementById('bubbles'),ctx=cv.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const COLS=[[201,184,255],[232,95,156],[232,182,76],[14,159,117],[46,75,240]];
+const COLS=[[176,156,255],[232,95,156],[226,170,60],[14,159,117],[46,75,240]];
+const S=256,sprites=COLS.map(c=>sprite(c));
+function sprite([r,g,b]){const o=document.createElement('canvas');o.width=o.height=S;const x=o.getContext('2d'),R=S/2-14,cx=S/2,cy=S/2-6;
+ // soft contact shadow
+ let sh=x.createRadialGradient(cx+R*.12,cy+R*1.02,0,cx+R*.12,cy+R*1.02,R*.8);sh.addColorStop(0,`rgba(${r*.5|0},${g*.5|0},${b*.5|0},.16)`);sh.addColorStop(1,'rgba(0,0,0,0)');
+ x.save();x.scale(1,.32);x.translate(0,(cy+R*1.02)*(1/.32-1));x.fillStyle=sh;x.beginPath();x.arc(cx+R*.12,cy+R*1.02,R*.8,0,7);x.fill();x.restore();
+ // body: clear centre, tinted rim (refraction)
+ let body=x.createRadialGradient(cx-R*.25,cy-R*.3,R*.05,cx,cy,R);
+ body.addColorStop(0,`rgba(255,255,255,.10)`);body.addColorStop(.55,`rgba(${r},${g},${b},.06)`);body.addColorStop(.85,`rgba(${r},${g},${b},.20)`);body.addColorStop(1,`rgba(${r},${g},${b},.42)`);
+ x.fillStyle=body;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+ // iridescent thin-film rim
+ if(x.createConicGradient){const cg=x.createConicGradient(-1.2,cx,cy);[[0,'rgba(255,170,220,.55)'],[.2,'rgba(160,200,255,.5)'],[.4,'rgba(150,255,220,.35)'],[.6,'rgba(255,240,160,.45)'],[.8,'rgba(210,170,255,.5)'],[1,'rgba(255,170,220,.55)']].forEach(([s,c])=>cg.addColorStop(s,c));
+  x.strokeStyle=cg;x.lineWidth=3;x.beginPath();x.arc(cx,cy,R-1.5,0,7);x.stroke()}
+ x.strokeStyle=`rgba(${r},${g},${b},.35)`;x.lineWidth=1;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+ // inner reflected light, bottom right
+ let rf=x.createRadialGradient(cx+R*.45,cy+R*.5,0,cx+R*.45,cy+R*.5,R*.45);rf.addColorStop(0,'rgba(255,255,255,.35)');rf.addColorStop(1,'rgba(255,255,255,0)');
+ x.fillStyle=rf;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+ // window highlight, top left
+ x.save();x.translate(cx-R*.38,cy-R*.42);x.rotate(-.7);let hl=x.createRadialGradient(0,0,0,0,0,R*.32);hl.addColorStop(0,'rgba(255,255,255,.95)');hl.addColorStop(.5,'rgba(255,255,255,.45)');hl.addColorStop(1,'rgba(255,255,255,0)');
+ x.scale(1,.55);x.fillStyle=hl;x.beginPath();x.arc(0,0,R*.32,0,7);x.fill();x.restore();
+ x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(cx+R*.52,cy+R*.38,R*.045,0,7);x.fill();
+ // top arc sheen
+ x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=R*.035;x.lineCap='round';x.beginPath();x.arc(cx,cy,R*.86,3.6,4.5);x.stroke();
+ return o}
 let W=0,H=0,dpr=1,B=[],P=[],mx=-999,my=-999,run=true;
 const rnd=(a,b)=>a+Math.random()*(b-a);
-function make(y){const r=rnd(W<700?14:22,W<700?48:92);return{x:rnd(r,W-r),y:y??rnd(r,H-r),r,vx:rnd(-.15,.15),vy:rnd(-.35,-.12),c:COLS[Math.floor(Math.random()*COLS.length)],ph:rnd(0,6.28),s:1}}
-function size(){dpr=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(15,Math.max(8,W*H/95000)));while(B.length<n)B.push(make());B.length=n}
-function bubble(b){const [r,g,bl]=b.c,R=b.r*b.s;const gr=ctx.createRadialGradient(b.x-R*.35,b.y-R*.4,R*.1,b.x,b.y,R);
-gr.addColorStop(0,`rgba(255,255,255,.45)`);gr.addColorStop(.5,`rgba(${r},${g},${bl},.08)`);gr.addColorStop(1,`rgba(${r},${g},${bl},.22)`);
-ctx.beginPath();ctx.arc(b.x,b.y,R,0,6.283);ctx.fillStyle=gr;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=`rgba(${r},${g},${bl},.35)`;ctx.stroke();
-ctx.beginPath();ctx.ellipse(b.x-R*.38,b.y-R*.42,R*.18,R*.1,-.6,0,6.283);ctx.fillStyle='rgba(255,255,255,.65)';ctx.fill()}
+function make(y){const m=W<700?.6:1,r=rnd(18,84)*m;return{x:rnd(r,W-r),y:y??rnd(r,H-r),r,vx:rnd(-.12,.12),vy:rnd(-.32,-.1),i:Math.floor(Math.random()*COLS.length),ph:rnd(0,6.28),s:1,z:r/84}}
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(14,Math.max(7,W*H/110000)));while(B.length<n)B.push(make());B.length=n;B.sort((a,b)=>a.r-b.r)}
+function draw(b){const R=b.r*b.s*(1+Math.sin(b.ph*1.7)*.015),d=R*2*S/(S-28);ctx.globalAlpha=Math.min(1,b.s*1.4);ctx.drawImage(sprites[b.i],b.x-d/2,b.y-d/2+R*.05,d,d);ctx.globalAlpha=1}
 function step(){ctx.clearRect(0,0,W,H);
-for(const b of B){b.ph+=.01;b.x+=b.vx+Math.sin(b.ph)*.25;b.y+=b.vy;
- const dx=b.x-mx,dy=b.y-my,d=Math.hypot(dx,dy),lim=b.r+90;
- if(d<lim&&d>0){const f=(lim-d)/lim*2.2;b.x+=dx/d*f;b.y+=dy/d*f}
- if(b.s<1)b.s=Math.min(1,b.s+.03);
- if(b.y<-b.r)Object.assign(b,make(H+b.r),{s:.2});
- if(b.x<-b.r)b.x=W+b.r;if(b.x>W+b.r)b.x=-b.r;bubble(b)}
-P=P.filter(p=>p.l>0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.l-=.025;ctx.globalAlpha=Math.max(0,p.l);ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle=`rgb(${p.c})`;ctx.fill();ctx.globalAlpha=1}
-if(run&&!reduce)requestAnimationFrame(step)}
-function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-hero.addEventListener('pointermove',e=>{[mx,my]=pos(e)});
-hero.addEventListener('pointerleave',()=>{mx=my=-999});
-hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const[x,y]=pos(e);
- let hit=-1,best=1e9;B.forEach((b,i)=>{const d=Math.hypot(b.x-x,b.y-y);if(d<b.r*b.s+12&&d<best){best=d;hit=i}});
- if(hit<0)return;const b=B[hit];for(let k=0;k<14;k++){const a=k/14*6.283;P.push({x:b.x+Math.cos(a)*b.r,y:b.y+Math.sin(a)*b.r,vx:Math.cos(a)*rnd(1,3),vy:Math.sin(a)*rnd(1,3)-1,r:rnd(1.5,3.5),l:1,c:b.c.join(',')})}
- B[hit]=Object.assign(make(H+60),{s:.2});
+ for(const b of B){b.ph+=.01;const sp=.55+b.z*.6;b.x+=(b.vx+Math.sin(b.ph)*.22)*sp;b.y+=b.vy*sp;
+  const dx=b.x-mx,dy=b.y-my,d=Math.hypot(dx,dy),lim=b.r+110;
+  if(d<lim&&d>0){const f=(lim-d)/lim*2.4;b.x+=dx/d*f;b.y+=dy/d*f}
+  if(b.s<1)b.s=Math.min(1,b.s+.02);
+  if(b.y<-b.r*1.3)Object.assign(b,make(H+b.r*1.3),{s:.3});
+  if(b.x<-b.r)b.x=W+b.r;if(b.x>W+b.r)b.x=-b.r;draw(b)}
+ P=P.filter(p=>p.l>0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.98;p.l-=.022;ctx.globalAlpha=Math.max(0,p.l);ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle=p.c;ctx.fill();ctx.globalAlpha=1}
+ if(run&&!reduce)requestAnimationFrame(step)}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+document.addEventListener('pointerleave',()=>{mx=my=-999});
+addEventListener('click',e=>{if(e.target.closest('a,button,video,input,.rail,.proj,.proc,.contact,.dark'))return;const x=e.clientX,y=e.clientY;
+ let hit=-1,best=1e9;B.forEach((b,i)=>{const d=Math.hypot(b.x-x,b.y-y);if(d<b.r*b.s+10&&d<best){best=d;hit=i}});
+ if(hit<0)return;const b=B[hit],[r,g,bl]=COLS[b.i];
+ for(let k=0;k<18;k++){const a=k/18*6.283+rnd(-.1,.1),sp=rnd(1.2,3.4);P.push({x:b.x+Math.cos(a)*b.r*.9,y:b.y+Math.sin(a)*b.r*.9,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-.6,r:rnd(1.2,3.2),l:1,c:k%3?`rgb(${r},${g},${bl})`:'#fff'})}
+ B[hit]=Object.assign(make(H+80),{s:.3});
  const h=document.getElementById('hint');if(h)h.textContent='Pop! There are always more.';
  if(reduce)step()});
-new ResizeObserver(()=>{size();if(reduce)step()}).observe(hero);
-new IntersectionObserver(([en])=>{const was=run;run=en.isIntersecting;if(run&&!was&&!reduce)requestAnimationFrame(step)}).observe(hero);
+addEventListener('resize',()=>{size();if(reduce)step()});
+document.addEventListener('visibilitychange',()=>{const was=run;run=!document.hidden;if(run&&!was&&!reduce)requestAnimationFrame(step)});
 size();step();
 }
 </script>
