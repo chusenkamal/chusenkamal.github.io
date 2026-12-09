@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coudle case study · Chusen Kamaludin</title>
+<meta name="claude:search" content="A personal UX design portfolio with one full case study for Coudle, an iPad app where long-distance couples draw together over FaceTime and turn their drawings into a song. It walks through the challenge, role, research, solution screens, UX writing, impact and evidence, then gives contact links. Night-sky indigo and pink styling with a large iPad screenshot gallery; a design case study page or personal portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, quietly elegant — a designer who listens.
+   IDEA: the portfolio behaves like Coudle's own night sky: a calm page that opens onto the app's world.
+   PICTURE: real Coudle iPad screens, framed large, plus the research and storyboard boards as proof.
+   COLOUR and TYPE: lilac-white day page, Coudle night indigo #1a1238 bands, one pink accent #e85f9c; Fraunces titles, Inter text.
+   LAYOUT: centred hero over a wide iPad, then the six-part project story, a sideways screen gallery, evidence, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaff,#0e0a1f);--ink:light-dark(#1c1530,#efeaff);--soft:light-dark(#5b5373,#b9b0d6);--line:light-dark(#e6e1f3,#2a2346);--card:light-dark(#ffffff,#171131);--night:#1a1238;--night2:#2b1d5c;--pink:#e85f9c;--pinkink:light-dark(#b8326f,#ff8fc0);--lilac:#c9b8ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px;line-height:1.2}
+p{margin:0 0 14px}a{color:var(--pinkink)}
+.band{padding:clamp(40px,6vw,96px) max(5vw,18px)}.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:760px}
+.lab{font-size:14px;font-weight:600;color:var(--pinkink);margin:0 0 10px}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.brand{font-family:Fraunces,serif;font-weight:650;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--soft);text-decoration:none;font-size:15px;font-weight:500;padding:8px 2px}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--pink);color:#fff;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+@media(max-width:600px){nav a.l{display:none}}
+</style>
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="index.html">Chusen Kamaludin</a>
+  <a class="l" href="index.html">← All work</a>
+  <a class="l" href="#story">Coudle case study</a>
+  <a class="l" href="#evidence">Evidence</a>
+  <a class="btn" href="#contact">Contact</a>
+</div></nav>
+
+<style>
+.hero{text-align:center;padding-bottom:0;background:radial-gradient(1200px 520px at 50% 100%,color-mix(in srgb,var(--lilac) 28%,transparent),transparent 70%)}
+.hero h1{font-size:clamp(38px,6.2vw,72px);max-width:15ch;margin:0 auto 20px}
+.hero h1 em{font-style:italic;font-weight:500}
+.hero .lead{max-width:640px;margin:0 auto 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 28px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.ipad{position:relative;max-width:1040px;margin:0 auto;border-radius:clamp(16px,2.4vw,34px);padding:clamp(8px,1.1vw,16px);background:#16112b;box-shadow:0 40px 80px -30px rgba(40,20,90,.55),inset 0 0 0 1px #3a2f63}
+.ipad img{display:block;width:100%;height:auto;border-radius:clamp(10px,1.6vw,22px)}
+.ipad .tag{position:absolute;left:clamp(12px,3vw,40px);bottom:clamp(-24px,-2vw,-14px);display:flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);border-radius:18px;padding:10px 16px 10px 10px;box-shadow:0 16px 40px -16px rgba(30,10,80,.5);text-align:left;font-size:14px}
+.ipad .tag img{width:44px;height:44px;border-radius:11px;padding:0}
+.ipad .tag b{display:block;font-size:15px}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <p class="lab">UX Designer · Apple Developer Academy, Jakarta</p>
+  <h1>I design apps that <em>start with listening.</em></h1>
+  <p class="lead">I'm Chusen, a UX designer who turns what people tell me into simple, warm apps, and writes the words that guide them through. I've built 6 apps at the Academy, and 3 are live on the App Store.</p>
+  <ul class="chips" aria-label="Core skills"><li>User research</li><li>User flows &amp; wireframes</li><li>UX writing</li><li>Prototyping in SwiftUI</li></ul>
+  <div class="cta"><a class="btn" href="#story">Read the Coudle case study</a><a class="btn ghost" href="mailto:kamaludinchusen@gmail.com">Email me</a></div>
+  <figure class="ipad" style="margin-bottom:0">
+    <img src="img/home.jpg" width="1400" height="1050" alt="Coudle home screen on iPad: 'Hi, my favorite couple!' with Draw together right now, an upcoming Draw Date, and recent drawings.">
+    <figcaption class="tag"><img src="img/icon.jpg" alt=""><span><b>Coudle</b>Live on the App Store</span></figcaption>
+  </figure>
+</div></header>
+
+<style>
+.facts{background:var(--night);color:#efeaff;padding-top:clamp(64px,7vw,110px)}
+.facts dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:0}
+.facts dt{font-size:13px;color:var(--lilac);font-weight:600;margin-bottom:4px}
+.facts dd{margin:0;font-size:16px;line-height:1.4}
+@media(max-width:900px){.facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band facts" aria-label="Project at a glance"><div class="wrap">
+  <dl>
+    <div><dt>Project</dt><dd>Coudle, iPad app for long-distance couples</dd></div>
+    <div><dt>My role</dt><dd>UX research, user flows, UX writing</dd></div>
+    <div><dt>Context</dt><dd>Team project, Apple Developer Academy</dd></div>
+    <div><dt>Timeline</dt><dd>Sep – Nov 2026</dd></div>
+    <div><dt>Outcome</dt><dd>Shipped to the App Store</dd></div>
+  </dl>
+</div></section>
+
+<style>
+.story{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-block:clamp(36px,4vw,56px);border-top:1px solid var(--line)}
+.story:first-of-type{border-top:0}
+.story .num{font-family:Fraunces,serif;font-size:15px;color:var(--pinkink);font-weight:650}
+.story h2{font-size:clamp(28px,3.4vw,38px);margin-top:6px}
+.pull{font-family:Fraunces,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.3;font-weight:500;margin:0 0 18px}
+@media(max-width:760px){.story{grid-template-columns:1fr;gap:10px}}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.split div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.split h3{font-family:Inter,sans-serif;font-size:14px;font-weight:600;margin-bottom:8px;color:var(--soft)}
+.split ul{margin:0;padding-left:18px;font-size:15.5px}
+.split .me{background:var(--night);color:#efeaff;border-color:var(--night)}
+.split .me h3{color:var(--lilac)}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+</style>
+<main id="story" class="band" style="padding-bottom:0"><div class="wrap">
+  <p class="lab">Case study</p>
+  <h2 style="max-width:20ch;margin-bottom:12px">Coudle: helping long-distance couples <em style="font-weight:500">do</em> something together, not just talk.</h2>
+  <p class="lead narrow">An iPad app where couples draw together live over FaceTime and SharePlay, and their drawings become a song they keep.</p>
+
+  <section class="story" aria-labelledby="s1">
+    <div><span class="num">1</span><h2 id="s1">The challenge</h2></div>
+    <div class="narrow">
+      <p class="pull">Long-distance couples can call every day, but rarely do something together.</p>
+      <p>After a long day, a video call can run out of things to say. Our team wanted to give couples a shared activity, not another way to send messages. The hard part came early: our first concept was rejected at review because the evidence behind it was weak.</p>
+    </div>
+  </section>
+
+  <section class="story" aria-labelledby="s2">
+    <div><span class="num">2</span><h2 id="s2">My role</h2></div>
+    <div>
+      <p class="narrow">I led the desk research and synthesis, ran interviews and testing with my team, helped shape the flows, and wrote every word in the app.</p>
+      <div class="split">
+        <div class="me"><h3>I led</h3><ul><li>Desk research across 12 studies</li><li>Research synthesis on Miro</li><li>All in-app copy</li><li>Demo video storyboard and script</li></ul></div>
+        <div><h3>I worked on with the team</h3><ul><li>User interviews (8–10 people) and observation</li><li>User flows and wireframes, with our designer</li><li>Checking each feature against the evidence</li><li>User testing with 3–5 people</li></ul></div>
+        <div><h3>Led by teammates</h3><ul><li>Visual design and illustration</li><li>App engineering</li></ul></div>
+      </div>
+    </div>
+  </section>
+</div></main>
+
+<style>
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.ins article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.ins h3{font-size:20px;margin-bottom:10px}
+.ins p{font-size:15px;color:var(--soft);margin:0}
+.ins small{display:block;margin-top:12px;font-size:13px;color:var(--soft)}
+.hmw{background:linear-gradient(135deg,var(--night),var(--night2));color:#fff;border-radius:22px;padding:clamp(22px,3vw,34px);margin-top:8px}
+.hmw .lab{color:var(--lilac)}
+.hmw p.q{font-family:Fraunces,serif;font-size:clamp(22px,2.6vw,30px);line-height:1.25;margin:0}
+.steps{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 6px}
+.steps li{font-size:14px;font-weight:600;background:color-mix(in srgb,var(--lilac) 22%,var(--bg));border-radius:999px;padding:6px 14px}
+@media(max-width:900px){.ins{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <section class="story" aria-labelledby="s3">
+    <div><span class="num">3</span><h2 id="s3">My thinking</h2></div>
+    <div>
+      <p class="pull narrow">Validate the problem before designing the answer.</p>
+      <ol class="steps" aria-label="Research steps"><li>Desk research</li><li>Interviews</li><li>Observation</li><li>Synthesis</li><li>Feature check</li></ol>
+      <p class="narrow" style="margin-top:14px">I read the research on long-distance relationships, then our team interviewed and observed people in long-distance relationships. Three findings shaped everything after:</p>
+      <div class="ins">
+        <article><h3>How couples talk matters more than how often.</h3><p>In a study of 647 people, responsive texting was linked to higher satisfaction in long-distance relationships, while video-call frequency was not.</p><small>Holtzman et al., 2021</small></article>
+        <article><h3>Video carries what text can't.</h3><p>Video calling was the strongest predictor of satisfaction, and couples used it to feel like they were living together.</p><small>Hampton et al., 2018 · Neustaedter &amp; Greenberg, 2012</small></article>
+        <article><h3>Small, playful moments add up.</h3><p>Warmth and playfulness in everyday communication lowered the chance of a break-up a year later.</p><small>Ryjova et al., 2024</small></article>
+      </div>
+      <p class="narrow">When mentors challenged our first concept, I didn't defend it. We put every feature next to the evidence and kept only the strongest. That left one question:</p>
+      <div class="hmw"><p class="lab">How might we</p><p class="q">turn the video call couples already make into something they do together?</p></div>
+    </div>
+  </section>
+</div></section>
+
+<style>
+.sol{background:var(--night);color:#efeaff}
+.sol .lab{color:var(--lilac)}.sol .lead{color:#c8bfe6}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:26px;scrollbar-width:thin}
+.rail figure{flex:0 0 min(78%,720px);scroll-snap-align:start;margin:0}
+.rail img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 0 0 1px #3a2f63}
+.rail figcaption{padding:12px 4px 0;font-size:15px;color:#c8bfe6}
+.rail figcaption b{color:#fff;display:block;font-size:16px}
+.railnav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.railnav .btn.ghost{color:#fff;border-color:#4a3d7a}
+.railnav span{font-size:14px;color:#c8bfe6}
+</style>
+<section class="band sol" aria-labelledby="s4"><div class="wrap">
+  <div class="railnav">
+    <div><p class="lab">4 · My solution</p><h2 id="s4">One Draw Date, start to finish</h2></div>
+    <div style="display:flex;gap:10px"><button class="btn ghost" id="prev" aria-label="Previous screen">←</button><button class="btn ghost" id="next" aria-label="Next screen">→</button></div>
+  </div>
+  <p class="lead narrow" style="margin-top:14px">While on FaceTime, both partners open Coudle with SharePlay and share one live canvas. Three short rounds of drawing become an original song, saved to their shared Music Box.</p>
+  <div class="rail" id="rail" tabindex="0" aria-label="Coudle screens, scroll sideways"></div>
+  <span style="font-size:14px;color:#c8bfe6">Real screens from the shipped iPad app.</span>
+</div></section>
+
+<style>
+.copy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.copy article{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:22px}
+.copy q{display:block;font-family:Fraunces,serif;font-size:21px;line-height:1.3;quotes:"\201C" "\201D";margin-bottom:10px}
+.copy p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:760px){.copy{grid-template-columns:1fr}}
+</style>
+<section class="band" aria-labelledby="w"><div class="wrap">
+  <p class="lab">UX writing</p>
+  <h2 id="w" style="max-width:22ch">Words that sound like a friend, not a manual</h2>
+  <p class="lead narrow" style="margin-top:12px">I wrote all of Coudle's copy. Each line had a job: keep two people talking to each other, not to the app.</p>
+  <div class="copy">
+    <article><q>What are we playing tonight?</q><p>"We" and "tonight" frame the session as a date the couple shares, not a feature to set up.</p></article>
+    <article><q>A whole song takes a few minutes. Talk to each other while I sing.</q><p>A loading wait becomes conversation time, with question cards like "What's a tiny thing your person does that makes your day?"</p></article>
+    <article><q>Saved to your Music Box. Play it whenever you miss each other.</q><p>The confirmation names the feeling the feature exists for, so couples know when to come back.</p></article>
+    <article><q>I don't know your times for this yet, so pick what feels right.</q><p>When calendar data is missing, the app says so plainly and hands the choice back, without blame.</p></article>
+  </div>
+</div></section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+.nums div{border-top:2px solid var(--pink);padding-top:12px}
+.nums b{display:block;font-family:Fraunces,serif;font-size:clamp(32px,4vw,46px);line-height:1;white-space:nowrap}
+.nums span{font-size:15px;color:var(--soft)}
+.voice{border-left:3px solid var(--pink);padding:6px 0 6px 20px;font-family:Fraunces,serif;font-size:clamp(20px,2.2vw,25px);line-height:1.35}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <section class="story" aria-labelledby="s5">
+    <div><span class="num">5</span><h2 id="s5">My impact</h2></div>
+    <div>
+      <p class="pull narrow">We shipped Coudle to the App Store, and people at the showcase understood it without help.</p>
+      <div class="nums">
+        <div><b>1</b><span>App Store release</span></div>
+        <div><b>15K+</b><span>Instagram impressions in the first month</span></div>
+        <div><b>8–10</b><span>Interviews behind the design</span></div>
+        <div><b>3–5</b><span>User tests before launch</span></div>
+      </div>
+      <p class="voice narrow">At the Academy showcase, testers said Coudle's flow and copy were easy to understand, and several told us it was their favourite app of the day.</p>
+    </div>
+  </section>
+
+  <section class="story" aria-labelledby="s6">
+    <div><span class="num">6</span><h2 id="s6">My growth</h2></div>
+    <div class="narrow">
+      <p class="pull">I learned to drop features I liked when the evidence was weak.</p>
+      <p>Saying no to our own ideas was harder than designing new ones, and it made the product clearer. Next time I would measure how many couples come back for a second Draw Date, so we know if the ritual sticks.</p>
+    </div>
+  </section>
+</div></section>
+
+<style>
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.ev article{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ev img{width:100%;height:240px;object-fit:cover;object-position:top left;display:block;border-bottom:1px solid var(--line)}
+.ev .b{padding:20px}
+.ev h3{margin-bottom:8px}
+.ev p{font-size:15px;color:var(--soft);margin:0 0 10px}
+.ev .wide{grid-column:1/-1;flex-direction:row}
+.ev .wide img{width:55%;height:auto;border:0;border-right:1px solid var(--line)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.mini article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.mini h3{font-size:19px;margin-bottom:8px}.mini p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:820px){.ev,.mini{grid-template-columns:1fr}.ev .wide{flex-direction:column}.ev .wide img{width:100%;border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="band" id="evidence" aria-labelledby="ev" style="background:color-mix(in srgb,var(--lilac) 12%,var(--bg))"><div class="wrap">
+  <p class="lab">Evidence</p>
+  <h2 id="ev">Proof behind the story</h2>
+  <div class="ev">
+    <article><img src="img/research.jpg" alt="Miro research board: desk research notes, a table of insights with evidence, and a list of academic sources." loading="lazy"><div class="b"><h3>Research synthesis board</h3><p>My desk research, our team's interview notes and an insight table linking each finding to its source and to a design decision.</p></div></article>
+    <article><img src="img/storyboard.jpg" alt="Miro storyboard for the Coudle app demo: illustrated frames with voice-over and a 23-row shot table." loading="lazy"><div class="b"><h3>Demo video storyboard</h3><p>A 23-shot, three-minute storyboard with voice-over I wrote to explain Coudle in one story.</p></div></article>
+    <article class="wide"><img src="img/lyrics.jpg" alt="Coudle song screen showing lyrics written from the couple's drawings, with share options." loading="lazy"><div class="b"><h3>Shipped on the App Store</h3><p>Coudle: Couples Drawing App is live for iPad. I wrote all of its in-app copy.</p><p><a href="https://apps.apple.com/id/app/coudle-couples-drawing-app/id6832904619">View Coudle on the App Store</a></p></div></article>
+  </div>
+  <div class="mini">
+    <article><h3>Showcase feedback</h3><p>Testers found the flow and copy easy to follow; several picked Coudle as their favourite app of the showcase.</p></article>
+    <article><h3>Launch on Instagram</h3><p>I ran Coudle's Instagram, reaching 15K+ impressions in its first month.</p></article>
+    <article><h3>Also built</h3><p>CineLog, a film diary iPhone app I made solo and shipped to the App Store, and Locab, a personal vocabulary app.</p></article>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--night);color:#efeaff;text-align:center}
+.contact h2{max-width:18ch;margin:0 auto 14px}
+.contact .lead{color:#c8bfe6;max-width:600px;margin:0 auto 26px}
+.contact .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.contact .btn.ghost{color:#fff;border-color:#4a3d7a}
+.contact small{display:block;margin-top:22px;color:#c8bfe6;font-size:14px}
+.contact small a{color:#ffb3d4}
+</style>
+<footer class="band contact" id="contact"><div class="wrap">
+  <p class="lab" style="color:var(--lilac)">Let's talk</p>
+  <h2>Looking for a UX designer who listens first?</h2>
+  <p class="lead">Before design, I studied Islamic economics and worked face to face with customers in banking and fintech. That's where I learned to ask good questions. I'm open to UX and product roles from December 2026.</p>
+  <div class="row"><a class="btn" href="mailto:kamaludinchusen@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/chsnkamal">LinkedIn</a><a class="btn ghost" href="https://apps.apple.com/id/app/coudle-couples-drawing-app/id6832904619">Coudle on the App Store</a></div>
+  <small><a href="mailto:kamaludinchusen@gmail.com">kamaludinchusen@gmail.com</a> · linkedin.com/in/chsnkamal · Jakarta, Indonesia</small>
+</div></footer>
+
+<script>
+{
+const shots=[
+ ['spin','Pick tonight\'s game','Spin a wheel of drawing modes, from Just You Two to Blind Date, or let Coudle decide.','Coudle spin wheel asking What are we playing tonight?'],
+ ['prompt','Flip the prompt together','Each round opens with one card both partners see at the same time.','Prompt card: Draw yourself as a child, and what that kid needed to hear.'],
+ ['canvas','Draw on one shared canvas','Live over FaceTime and SharePlay, each stroke appears on both iPads.','Blank shared drawing canvas with brush tools and a Finish button.'],
+ ['song','Hear your song','Three drawings become the intro, verse and chorus of an original song.','Song screen: You two just wrote a song, with timelapse and lyrics.'],
+ ['name','Name it together','Each partner pitches a title, then they pick one.','Screen asking What should we call your song? with a title field.'],
+ ['saved','Keep it in the Music Box','Every Draw Date is saved on both iPads to replay whenever they miss each other.','Record player illustration: Saved to your Music Box.'],
+ ['musicbox','Look back on your moments','Drawings hang like polaroids, grouped by month.','Music Box with drawings hanging on a string of lights.'],
+ ['plan','Plan the next date','Coudle finds nights when both partners are free across time zones.','Calendar for planning a Draw Date in November 2026.'],
+ ['invite','Send the invite','A start time and a little note, then it\'s on both calendars.','Invite sheet with a time picker and an optional note.']
+];
+const rail=document.getElementById('rail');
+rail.innerHTML=shots.map((s,i)=>`<figure><img src="img/${s[0]}.jpg" width="1400" height="1050" loading="${i<2?'eager':'lazy'}" alt="${s[3]}"><figcaption><b>${i+1}. ${s[1]}</b>${s[2]}</figcaption></figure>`).join('');
+const step=d=>{const f=rail.querySelector('figure');const w=f?f.getBoundingClientRect().width+18:600;rail.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+</script>
+</body>
+</html>

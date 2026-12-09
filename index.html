@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chusen Kamaludin · Product, UX & Data</title>
+<meta name="description" content="Portfolio of Chusen Kamaludin: product-minded builder from Apple Developer Academy Jakarta. 6 iOS apps, 3 on the App Store. Product, UX research and data analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaff,#0e0a1f);--ink:light-dark(#1c1530,#efeaff);--soft:light-dark(#5b5373,#b9b0d6);--line:light-dark(#e6e1f3,#2a2346);--card:light-dark(#ffffff,#171131);--night:#1a1238;--night2:#2b1d5c;--pink:#e85f9c;--pinkink:light-dark(#b8326f,#ff8fc0);--lilac:#c9b8ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px;line-height:1.2}
+p{margin:0 0 14px}a{color:var(--pinkink)}
+.band{padding:clamp(48px,6vw,96px) max(5vw,18px)}.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:720px}
+.lab{font-size:14px;font-weight:600;color:var(--pinkink);margin:0 0 10px;letter-spacing:.02em}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.brand{font-family:Fraunces,serif;font-weight:650;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--soft);text-decoration:none;font-size:15px;font-weight:500;padding:8px 2px}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--pink);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+@media(max-width:700px){nav a.l{display:none}}
+
+.hero{background:radial-gradient(1100px 500px at 80% 0%,color-mix(in srgb,var(--lilac) 30%,transparent),transparent 70%)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,66px);margin:0 0 20px}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--pinkink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.stats b{display:block;font-family:Fraunces,serif;font-size:clamp(34px,4vw,46px);line-height:1}
+.stats span{font-size:15px;color:var(--soft)}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}}
+
+.lenses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.lenses article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+.lenses .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--lilac) 28%,var(--bg));margin-bottom:16px}
+.lenses h3{margin-bottom:8px}
+.lenses p{font-size:15.5px;color:var(--soft)}
+.lenses ul{margin:auto 0 0;padding-left:18px;font-size:15px}
+.lenses li{margin-bottom:4px}
+@media(max-width:900px){.lenses{grid-template-columns:1fr}}
+
+.work{background:var(--night);color:#efeaff}
+.work .lab{color:var(--lilac)}.work .lead{color:#c8bfe6}
+.feat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;background:#221848;border-radius:26px;overflow:hidden;margin-top:28px;box-shadow:inset 0 0 0 1px #3a2f63;text-decoration:none;color:inherit}
+.feat img{width:100%;height:100%;object-fit:cover;display:block}
+.feat .b{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center}
+.feat h3{font-size:clamp(26px,3vw,34px);margin-bottom:12px}
+.feat p{color:#c8bfe6;font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 16px}
+.tags li{font-size:13px;font-weight:600;border:1px solid #4a3d7a;border-radius:999px;padding:4px 12px;color:#e3dcff}
+.more{font-weight:600;color:#ffb3d4}
+.feat:hover .more{text-decoration:underline}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.feat img{height:auto}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.cards article{background:#221848;box-shadow:inset 0 0 0 1px #3a2f63;border-radius:22px;padding:24px}
+.cards h3{font-size:22px;margin-bottom:4px}
+.cards .meta{font-size:13px;color:var(--lilac);font-weight:600;margin-bottom:12px}
+.cards p{font-size:15px;color:#c8bfe6}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+
+.tl{list-style:none;padding:0;margin:28px 0 0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 30px 26px}
+.tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--pink)}
+.tl .when{font-size:14px;color:var(--soft);font-weight:500}
+.tl h3{font-family:Inter,sans-serif;font-size:18px;font-weight:600;margin:2px 0 6px}
+.tl h3 span{font-weight:400;color:var(--soft)}
+.tl ul{margin:0;padding-left:18px;font-size:15.5px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.side article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:14px}
+.side h3{font-size:19px;margin-bottom:8px}
+.side p,.side li{font-size:15px;color:var(--soft)}
+.side ul{margin:0;padding-left:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--ink)}
+
+.contact{background:linear-gradient(135deg,var(--night),var(--night2));color:#efeaff;text-align:center}
+.contact h2{max-width:20ch;margin:0 auto 14px}
+.contact .lead{color:#c8bfe6;max-width:620px;margin:0 auto 26px}
+.contact .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.contact .btn.ghost{color:#fff;border-color:#4a3d7a}
+.contact small{display:block;margin-top:22px;color:#c8bfe6;font-size:14px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top">Chusen Kamaludin</a>
+  <a class="l" href="#how">How I work</a>
+  <a class="l" href="#work">Work</a>
+  <a class="l" href="#experience">Experience</a>
+  <a class="btn" href="#contact">Contact</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap grid">
+  <div>
+    <p class="lab">Product · UX Research · Data · Jakarta, Indonesia</p>
+    <h1>I find the real problem, then <em>ship the product that solves it.</em></h1>
+    <p class="lead">I'm Chusen, a product-minded builder from Apple Developer Academy. I take apps from user research to the App Store, and I bring an economics, banking and Sharia fintech background to every product decision.</p>
+    <div class="cta"><a class="btn" href="coudle.html">Read the Coudle case study</a><a class="btn ghost" href="#work">See all projects</a></div>
+  </div>
+  <div class="stats" aria-label="At a glance">
+    <div><b>6</b><span>iOS apps built, from research to working product</span></div>
+    <div><b>3</b><span>apps live on the App Store</span></div>
+    <div><b>8–10</b><span>user interviews per project</span></div>
+    <div><b>150+</b><span>accounts opened in 5 months as a BNI sales intern</span></div>
+  </div>
+</div></header>
+
+<section class="band" id="how" style="padding-top:0"><div class="wrap">
+  <p class="lab">How I work</p>
+  <h2 style="max-width:22ch">Three ways I can help your team</h2>
+  <div class="lenses">
+    <article>
+      <div class="ico" aria-hidden="true">🧭</div>
+      <h3>Product</h3>
+      <p>I frame problems, cut scope to what matters and work closely with engineers, because I build in SwiftUI myself.</p>
+      <ul><li>Narrowed Coudle from a feature-heavy concept to one core experience</li><li>User stories, backlog in Jira and Confluence</li><li>Shipped CineLog solo, concept to App Store</li></ul>
+    </article>
+    <article>
+      <div class="ico" aria-hidden="true">🎧</div>
+      <h3>UX research &amp; design</h3>
+      <p>I validate the problem before designing the answer, then write the words that guide people through.</p>
+      <ul><li>Desk research, interviews and usability tests with 3–5 users</li><li>Research synthesis, user flows and wireframes in Miro and Figma</li><li>Wrote all of Coudle's in-app copy</li></ul>
+    </article>
+    <article>
+      <div class="ico" aria-hidden="true">📊</div>
+      <h3>Data &amp; analysis</h3>
+      <p>Economics trained me to work with numbers and evidence, and to explain what they mean.</p>
+      <ul><li>Quantitative thesis on corporate governance and environmental disclosure</li><li>EViews, Gretl, Bloomberg Terminal, Excel; RevoU Data Analytics</li><li>Evaluated AI model output for Outlier (Scale AI) and TELUS Digital</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="band work" id="work"><div class="wrap">
+  <p class="lab">Selected work</p>
+  <h2>Products I've shipped</h2>
+  <a class="feat" href="coudle.html">
+    <img src="img/home.jpg" width="1400" height="1050" alt="Coudle home screen on iPad: Hi, my favorite couple! with Draw together right now and recent drawings.">
+    <div class="b">
+      <ul class="tags"><li>Team project</li><li>iPad</li><li>App Store</li></ul>
+      <h3>Coudle: drawing together for long-distance couples</h3>
+      <p>Couples draw on one live canvas over FaceTime and SharePlay, and their drawings become a song. I led desk research across 12 studies, research synthesis and all in-app copy, and grew its Instagram to 15K+ impressions in the first month.</p>
+      <span class="more">Read the full case study →</span>
+    </div>
+  </a>
+  <div class="cards">
+    <article>
+      <h3>CineLog</h3>
+      <p class="meta">Solo project · iPhone · App Store · Apr–May 2026</p>
+      <p>A movie and TV diary app. I owned everything: concept, design, building it in SwiftUI and releasing it to the App Store on my own.</p>
+    </article>
+    <article>
+      <h3>Locab</h3>
+      <p class="meta">Personal project · iPhone · App Store · Nov 2026</p>
+      <p>Locks social apps until you pass an English vocabulary quiz, for Indonesians preparing for TOEFL, IELTS or daily English. I framed the problem from my own habits and iterated after testing: vocab packs per mode, one-field word entry and a learn mode.</p>
+    </article>
+    <article>
+      <h3>More Academy apps</h3>
+      <p class="meta">Team projects · Apple Developer Academy · 2026</p>
+      <p>Three more apps built in cross-functional teams, each taken from user research and interviews to a working SwiftUI build. Case studies coming soon.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap two">
+  <div>
+    <p class="lab">Experience</p>
+    <h2>Where I've worked</h2>
+    <ol class="tl">
+      <li><div class="when">Mar 2026 – Present</div><h3>Junior iOS Developer <span>· Apple Developer Academy @UC Jakarta</span></h3>
+        <ul><li>Took 6 apps (5 in cross-functional teams, 1 solo) from user research to iOS builds; 3 are on the App Store.</li><li>Ran 8–10 user and stakeholder interviews and usability tests with 3–5 people per project.</li><li>Wrote user stories, tracked work in Jira and Confluence, built UI in SwiftUI.</li></ul></li>
+      <li><div class="when">Sep 2026 – Oct 2026</div><h3>AI Training Contributor <span>· Outlier (Scale AI), remote</span></h3>
+        <ul><li>Tested Indonesian speech-to-speech AI models and ranked paired responses on naturalness, helpfulness and clarity; 100+ tasks.</li></ul></li>
+      <li><div class="when">Oct 2025 – Feb 2026</div><h3>General Sales Intern <span>· Bank Negara Indonesia (BNI), KCU Jakarta Pusat</span></h3>
+        <ul><li>Opened 150+ accounts and products in 5 months across savings, loans, credit cards, BNI Griya and BNI Emerald.</li><li>Followed up leads by phone, WhatsApp, booths and field visits; kept the sales pipeline in Excel.</li></ul></li>
+      <li><div class="when">Jan 2024 – Oct 2024</div><h3>Personalized Ads Assessor <span>· TELUS Digital, remote</span></h3>
+        <ul><li>Rated online ads for relevance and quality against detailed guidelines for a global tech client.</li></ul></li>
+      <li><div class="when">Sep 2022 – Dec 2022</div><h3>Start-Up Trainee (MBKM) <span>· ALAMI Fintech Sharia</span></h3>
+        <ul><li>600-hour program at a Sharia P2P platform funding MSMEs: financing analysis, digital marketing, community.</li><li>Designed and pitched a product concept to raise Sharia capital-market literacy; scored 100/100 in soft-skill training.</li></ul></li>
+    </ol>
+  </div>
+  <div class="side">
+    <p class="lab">Background</p>
+    <article><h3>Education</h3><ul><li><b>Universitas Airlangga</b>, Bachelor of Islamic Economics, GPA 3.62/4.00 (2020–2025)</li><li><b>University of Warsaw</b>, IISMA exchange, International Relations (Fall 2023)</li></ul></article>
+    <article><h3>Leadership</h3><ul><li>Event Coordinator, IDSC National Seminar: secured IDR 30M+ sponsorship, 250+ attendees, 95% satisfaction</li><li>Head of HRD, AcSES FEB UNAIR: KPI-based reviews across 5 divisions, 80% work-program completion</li></ul></article>
+    <article><h3>Awards</h3><ul><li>IISMA Co-Funding Awardee (2023)</li><li>SMART &amp; MY Scholarship, YBM BRI (2021–2023)</li><li>1st Winner, Islamic Economic Olympiad, FoSSEI East Java (2021)</li></ul></article>
+    <article><h3>Tools</h3><ul class="chips"><li>Jira</li><li>Confluence</li><li>Figma</li><li>Miro</li><li>Swift / SwiftUI</li><li>Xcode</li><li>App Store Connect</li><li>Excel</li><li>EViews</li><li>GitHub</li></ul></article>
+    <article><h3>Languages</h3><p style="margin:0">Indonesian and Javanese (native), English (professional), Malay (basic)</p></article>
+  </div>
+</div></section>
+
+<footer class="band contact" id="contact"><div class="wrap">
+  <p class="lab" style="color:var(--lilac)">Let's talk</p>
+  <h2>Open to product, UX and analyst roles</h2>
+  <p class="lead">Associate Product Manager, Product or Business Analyst, UX Researcher, or Management Trainee. Based in Jakarta, open to remote and relocation.</p>
+  <div class="row"><a class="btn" href="mailto:kamaludinchusen@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/chsnkamal">LinkedIn</a></div>
+  <small>kamaludinchusen@gmail.com · linkedin.com/in/chsnkamal · Jakarta, Indonesia</small>
+</div></footer>
+
+</body>
+</html>
