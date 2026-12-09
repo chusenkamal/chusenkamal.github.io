@@ -3,211 +3,327 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chusen Kamaludin · Product, UX & Data</title>
-<meta name="description" content="Portfolio of Chusen Kamaludin: product-minded builder from Apple Developer Academy Jakarta. 6 iOS apps, 3 on the App Store. Product, UX research and data analysis.">
+<title>Chusen Kamaludin · Product, UX and Data</title>
+<meta name="description" content="Chusen Kamaludin: product-minded builder from Apple Developer Academy Jakarta. 6 iOS apps built, 3 on the App Store, with a banking and Sharia fintech background.">
+<meta property="og:title" content="Chusen Kamaludin · Product, UX and Data">
+<meta property="og:description" content="6 iOS apps built, 3 on the App Store. Product discovery, UX research and data, with a banking and fintech background.">
+<meta property="og:image" content="https://chusenkamal.github.io/img/home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaff,#0e0a1f);--ink:light-dark(#1c1530,#efeaff);--soft:light-dark(#5b5373,#b9b0d6);--line:light-dark(#e6e1f3,#2a2346);--card:light-dark(#ffffff,#171131);--night:#1a1238;--night2:#2b1d5c;--pink:#e85f9c;--pinkink:light-dark(#b8326f,#ff8fc0);--lilac:#c9b8ff}
+/* Plan
+   Subject: a product-minded builder whose path runs from Sharia economics and bank sales to shipping iOS apps.
+   Audience: recruiters at a career fair, scanning on a phone for 30 seconds, each hiring for a different role.
+   Memorable thing: the lens switch. The visitor picks the role they hire for, and the page rewrites its
+   headline and lights up the evidence for that role. Everything else stays quiet.
+   Colour: cool paper #F2F3F7, ink #14152B, cobalt #2E4BF0 (selection, links), shipped mint #0E9F75,
+   Coudle night #1A1238 kept only for the Coudle block so the case study feels like the app.
+   Type: Bricolage Grotesque for display, width and weight used as the voice; Instrument Sans for reading.
+   Layout: left aligned throughout, a 12-col grid that collapses to one column. */
+:root{--paper:#F2F3F7;--card:#FFFFFF;--ink:#14152B;--soft:#555872;--line:#D8DAE6;--cobalt:#2E4BF0;--cobalt-ink:#1F37C9;--mint:#0E9F75;--night:#1A1238;--lilac:#C9B8FF;--pink:#E85F9C}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.1;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px;line-height:1.2}
-p{margin:0 0 14px}a{color:var(--pinkink)}
-.band{padding:clamp(48px,6vw,96px) max(5vw,18px)}.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:720px}
-.lab{font-size:14px;font-weight:600;color:var(--pinkink);margin:0 0 10px;letter-spacing:.02em}
-.lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
-a:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,60px);font-weight:750;font-stretch:80%;letter-spacing:-.02em}
+h3{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+p{margin:0 0 14px}
+a{color:var(--cobalt-ink);text-underline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,20px)}
+section{padding-block:clamp(64px,9vw,128px)}
+.intro{max-width:62ch;color:var(--soft);font-size:clamp(17px,1.5vw,19px)}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);flex-wrap:wrap}
-.brand{font-family:Fraunces,serif;font-weight:650;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
-nav a.l{color:var(--soft);text-decoration:none;font-size:15px;font-weight:500;padding:8px 2px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.brand{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+nav a.l{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px}
 nav a.l:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--pink);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-@media(max-width:700px){nav a.l{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none;border:0}
+.btn:hover{background:var(--cobalt)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:760px){nav a.l{display:none}}
 
-.hero{background:radial-gradient(1100px 500px at 80% 0%,color-mix(in srgb,var(--lilac) 30%,transparent),transparent 70%)}
-.hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(38px,5.6vw,66px);margin:0 0 20px}
-.hero h1 em{font-style:italic;font-weight:500;color:var(--pinkink)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.stats b{display:block;font-family:Fraunces,serif;font-size:clamp(34px,4vw,46px);line-height:1}
-.stats span{font-size:15px;color:var(--soft)}
-@media(max-width:860px){.hero .grid{grid-template-columns:1fr}}
+/* hero */
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:28px;font-size:15px;color:var(--soft)}
+.who .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px color-mix(in srgb,var(--mint) 20%,transparent)}
+.lens{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:34px}
+.lens span{font-size:15px;color:var(--soft);margin-right:6px}
+.lens button{font:600 15px "Instrument Sans";color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.lens button:hover{border-color:var(--ink)}
+.lens button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.hero h1{font-size:clamp(42px,6.6vw,96px);font-weight:780;font-stretch:84%;letter-spacing:-.022em;line-height:.98;max-width:18ch;min-height:2em}
+.hero .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px;align-items:start}
+.hero .sum{font-size:clamp(18px,1.7vw,21px);color:var(--soft);max-width:46ch}
+.swap{transition:opacity .28s ease,transform .28s ease}
+.swap.out{opacity:0;transform:translateY(6px)}
+.proof{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.proof li{display:grid;grid-template-columns:6.4ch 1fr;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.proof b{font-family:"Bricolage Grotesque";font-weight:800;font-size:30px;line-height:1;letter-spacing:-.02em}
+.proof span{font-size:15.5px;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media(max-width:860px){.hero .row{grid-template-columns:1fr}.hero h1{min-height:0}}
 
-.lenses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.lenses article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column}
-.lenses .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--lilac) 28%,var(--bg));margin-bottom:16px}
-.lenses h3{margin-bottom:8px}
-.lenses p{font-size:15.5px;color:var(--soft)}
-.lenses ul{margin:auto 0 0;padding-left:18px;font-size:15px}
-.lenses li{margin-bottom:4px}
-@media(max-width:900px){.lenses{grid-template-columns:1fr}}
+/* evidence highlight driven by the lens */
+[data-for]{transition:opacity .3s ease}
+body.focus [data-for]:not(.on){opacity:.38}
+.tagset{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12.5px;font-weight:600;border-radius:6px;padding:2px 8px;background:#E6E8F2;color:var(--soft)}
+body.focus .on .tag.match{background:var(--cobalt);color:#fff}
 
-.work{background:var(--night);color:#efeaff}
-.work .lab{color:var(--lilac)}.work .lead{color:#c8bfe6}
-.feat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;background:#221848;border-radius:26px;overflow:hidden;margin-top:28px;box-shadow:inset 0 0 0 1px #3a2f63;text-decoration:none;color:inherit}
-.feat img{width:100%;height:100%;object-fit:cover;display:block}
-.feat .b{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center}
-.feat h3{font-size:clamp(26px,3vw,34px);margin-bottom:12px}
-.feat p{color:#c8bfe6;font-size:16px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 16px}
-.tags li{font-size:13px;font-weight:600;border:1px solid #4a3d7a;border-radius:999px;padding:4px 12px;color:#e3dcff}
-.more{font-weight:600;color:#ffb3d4}
-.feat:hover .more{text-decoration:underline}
-@media(max-width:860px){.feat{grid-template-columns:1fr}.feat img{height:auto}}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.cards article{background:#221848;box-shadow:inset 0 0 0 1px #3a2f63;border-radius:22px;padding:24px}
-.cards h3{font-size:22px;margin-bottom:4px}
-.cards .meta{font-size:13px;color:var(--lilac);font-weight:600;margin-bottom:12px}
-.cards p{font-size:15px;color:#c8bfe6}
-@media(max-width:900px){.cards{grid-template-columns:1fr}}
+/* work */
+.work h2{max-width:16ch}
+.coudle{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:var(--night);color:#EFEAFF;border-radius:28px;overflow:hidden;margin-top:44px}
+.coudle .shots{position:relative;padding:clamp(18px,3vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center;background:radial-gradient(700px 400px at 30% 30%,#2B1D5C,transparent 70%)}
+.coudle .shots img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 0 0 1px #3A2F63}
+.coudle .shots img:first-child{grid-column:1/-1}
+.coudle .b{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column}
+.coudle .kind{color:var(--lilac);font-size:15px;margin-bottom:12px}
+.coudle h3{font-size:clamp(30px,3.4vw,42px);font-stretch:85%;margin-bottom:14px}
+.coudle p{color:#CFC7EC}
+.coudle ul{margin:4px 0 22px;padding-left:18px;color:#E7E1FF;font-size:15.5px}
+.coudle li{margin-bottom:6px}
+.coudle .tag{background:#2E2360;color:#D8CFFF}
+.coudle .acts{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.coudle .btn{background:var(--pink)}.coudle .btn:hover{background:#fff;color:var(--night)}
+.coudle .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #5A4C92}
+@media(max-width:900px){.coudle{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.icon{width:76px;height:76px;border-radius:19px;display:grid;place-items:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:34px;color:#fff}
+.icon.cine{background:linear-gradient(150deg,#1B1B1F,#3A3340);box-shadow:inset 0 0 0 3px #E8B64C}
+.icon.cine::after{content:"";width:22px;height:22px;border-radius:50%;background:#E8B64C}
+.icon.locab{background:linear-gradient(150deg,#2E4BF0,#0E9F75)}
+.app .kind{font-size:14px;color:var(--soft);margin-bottom:6px}
+.app h3{font-size:30px;font-stretch:85%;margin-bottom:10px}
+.app p{font-size:15.5px;color:var(--soft)}
+.shipped{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mint)}
+.shipped::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+@media(max-width:860px){.pair{grid-template-columns:1fr}.app{grid-template-columns:1fr}}
+.more{margin-top:18px;padding:20px 24px;border:1.5px dashed var(--line);border-radius:18px;color:var(--soft);font-size:15.5px}
 
-.tl{list-style:none;padding:0;margin:28px 0 0;border-left:2px solid var(--line)}
-.tl li{position:relative;padding:0 0 30px 26px}
-.tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--pink)}
-.tl .when{font-size:14px;color:var(--soft);font-weight:500}
-.tl h3{font-family:Inter,sans-serif;font-size:18px;font-weight:600;margin:2px 0 6px}
-.tl h3 span{font-weight:400;color:var(--soft)}
-.tl ul{margin:0;padding-left:18px;font-size:15.5px}
-.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
-@media(max-width:900px){.two{grid-template-columns:1fr}}
-.side article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:14px}
-.side h3{font-size:19px;margin-bottom:8px}
-.side p,.side li{font-size:15px;color:var(--soft)}
-.side ul{margin:0;padding-left:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.chips li{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--ink)}
+/* process */
+.proc{background:var(--ink);color:#ECEDF7}
+.proc .intro{color:#A9ABC6}
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{counter-increment:s;padding:0 20px 0 0;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#262849;color:#fff;font:700 16px "Bricolage Grotesque";margin-bottom:18px;position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;top:19px;left:38px;right:0;height:1.5px;background:#34365C}
+.steps li:last-child::after{display:none}
+.steps li:last-child::before{background:var(--mint)}
+.steps h3{font-size:20px;margin-bottom:8px;color:#fff}
+.steps p{font-size:15px;color:#A9ABC6}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:26px}.steps li{padding:0 0 0 58px}.steps li::before{position:absolute;left:0;top:0}.steps li::after{display:none}}
+.proc blockquote{margin:56px 0 0;max-width:30ch;font-family:"Bricolage Grotesque";font-size:clamp(26px,3vw,38px);font-weight:600;font-stretch:85%;line-height:1.15;letter-spacing:-.01em}
+.proc cite{display:block;margin-top:12px;font:15px "Instrument Sans";color:#A9ABC6}
 
-.contact{background:linear-gradient(135deg,var(--night),var(--night2));color:#efeaff;text-align:center}
-.contact h2{max-width:20ch;margin:0 auto 14px}
-.contact .lead{color:#c8bfe6;max-width:620px;margin:0 auto 26px}
-.contact .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.contact .btn.ghost{color:#fff;border-color:#4a3d7a}
-.contact small{display:block;margin-top:22px;color:#c8bfe6;font-size:14px}
+/* experience */
+.xp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);margin-top:44px}
+.jobs{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.jobs li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.jobs .when{font-size:14px;color:var(--soft);padding-top:3px}
+.jobs h3{font-family:"Instrument Sans";font-size:18px;font-weight:600;letter-spacing:0}
+.jobs .org{color:var(--soft);font-size:15.5px;margin-bottom:8px}
+.jobs ul{margin:0;padding-left:18px;font-size:15.5px}
+.jobs ul li{display:list-item;padding:0;border:0;margin-bottom:4px}
+@media(max-width:640px){.jobs li{grid-template-columns:1fr;gap:4px}}
+.side h3{font-size:20px;margin:0 0 12px}
+.side .blk{padding:22px 0;border-top:1px solid var(--line)}
+.side .blk:first-child{border-top:1.5px solid var(--ink)}
+.side ul{margin:0;padding-left:18px;font-size:15.5px;color:var(--soft)}
+.side li{margin-bottom:6px}
+.side li b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0!important}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:14px;color:var(--ink);margin:0}
+@media(max-width:900px){.xp{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:var(--cobalt);color:#fff}
+.contact h2{font-size:clamp(40px,7vw,92px);font-stretch:78%;max-width:14ch}
+.contact p{max-width:52ch;color:#DCE2FF;font-size:clamp(17px,1.6vw,20px);margin-top:20px}
+.contact .cta .btn{background:#fff;color:var(--ink)}
+.contact .cta .btn:hover{background:var(--ink);color:#fff}
+.contact .cta .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.contact .cta .btn.line:hover{background:#fff;color:var(--cobalt)}
+.contact a{color:#fff}
+.contact small{display:block;margin-top:34px;font-size:14px;color:#DCE2FF}
+footer{padding:22px 0;font-size:14px;color:var(--soft)}
 </style>
 </head>
 <body>
 
 <nav aria-label="Main"><div class="wrap">
   <a class="brand" href="#top">Chusen Kamaludin</a>
-  <a class="l" href="#how">How I work</a>
   <a class="l" href="#work">Work</a>
+  <a class="l" href="#process">Process</a>
   <a class="l" href="#experience">Experience</a>
   <a class="btn" href="#contact">Contact</a>
 </div></nav>
 
-<header class="band hero" id="top"><div class="wrap grid">
-  <div>
-    <p class="lab">Product · UX Research · Data · Jakarta, Indonesia</p>
-    <h1>I find the real problem, then <em>ship the product that solves it.</em></h1>
-    <p class="lead">I'm Chusen, a product-minded builder from Apple Developer Academy. I take apps from user research to the App Store, and I bring an economics, banking and Sharia fintech background to every product decision.</p>
-    <div class="cta"><a class="btn" href="coudle.html">Read the Coudle case study</a><a class="btn ghost" href="#work">See all projects</a></div>
+<header class="hero" id="top"><div class="wrap">
+  <p class="who"><span class="dot" aria-hidden="true"></span>Apple Developer Academy Jakarta, 2026 cohort. Open to work.</p>
+  <div class="lens" role="group" aria-label="Choose the role you are hiring for">
+    <span>I'm hiring for</span>
+    <button type="button" data-lens="all" aria-pressed="true">Any role</button>
+    <button type="button" data-lens="pm" aria-pressed="false">Product</button>
+    <button type="button" data-lens="ux" aria-pressed="false">UX</button>
+    <button type="button" data-lens="data" aria-pressed="false">Data</button>
+    <button type="button" data-lens="mt" aria-pressed="false">Management Trainee</button>
   </div>
-  <div class="stats" aria-label="At a glance">
-    <div><b>6</b><span>iOS apps built, from research to working product</span></div>
-    <div><b>3</b><span>apps live on the App Store</span></div>
-    <div><b>8–10</b><span>user interviews per project</span></div>
-    <div><b>150+</b><span>accounts opened in 5 months as a BNI sales intern</span></div>
+  <h1 class="swap" id="h">I find the real problem, then ship the app that solves it.</h1>
+  <div class="row">
+    <div>
+      <p class="sum swap" id="s">I'm Chusen. I took 6 iOS apps from user research to working product and shipped 3 to the App Store. Before that I studied Islamic economics and sold banking products at BNI, so I think about users and about the business.</p>
+      <div class="cta"><a class="btn" href="coudle.html">Read the Coudle case study</a><a class="btn line" href="mailto:kamaludinchusen@gmail.com">Email me</a></div>
+    </div>
+    <ul class="proof swap" id="p" aria-live="polite"></ul>
   </div>
 </div></header>
 
-<section class="band" id="how" style="padding-top:0"><div class="wrap">
-  <p class="lab">How I work</p>
-  <h2 style="max-width:22ch">Three ways I can help your team</h2>
-  <div class="lenses">
-    <article>
-      <div class="ico" aria-hidden="true">🧭</div>
-      <h3>Product</h3>
-      <p>I frame problems, cut scope to what matters and work closely with engineers, because I build in SwiftUI myself.</p>
-      <ul><li>Narrowed Coudle from a feature-heavy concept to one core experience</li><li>User stories, backlog in Jira and Confluence</li><li>Shipped CineLog solo, concept to App Store</li></ul>
-    </article>
-    <article>
-      <div class="ico" aria-hidden="true">🎧</div>
-      <h3>UX research &amp; design</h3>
-      <p>I validate the problem before designing the answer, then write the words that guide people through.</p>
-      <ul><li>Desk research, interviews and usability tests with 3–5 users</li><li>Research synthesis, user flows and wireframes in Miro and Figma</li><li>Wrote all of Coudle's in-app copy</li></ul>
-    </article>
-    <article>
-      <div class="ico" aria-hidden="true">📊</div>
-      <h3>Data &amp; analysis</h3>
-      <p>Economics trained me to work with numbers and evidence, and to explain what they mean.</p>
-      <ul><li>Quantitative thesis on corporate governance and environmental disclosure</li><li>EViews, Gretl, Bloomberg Terminal, Excel; RevoU Data Analytics</li><li>Evaluated AI model output for Outlier (Scale AI) and TELUS Digital</li></ul>
-    </article>
-  </div>
-</div></section>
+<section class="work" id="work"><div class="wrap">
+  <h2>Apps I've shipped to the App Store</h2>
+  <p class="intro" style="margin-top:18px">Three of my six Academy apps are live. Each one started with interviews, not with a feature list.</p>
 
-<section class="band work" id="work"><div class="wrap">
-  <p class="lab">Selected work</p>
-  <h2>Products I've shipped</h2>
-  <a class="feat" href="coudle.html">
-    <img src="img/home.jpg" width="1400" height="1050" alt="Coudle home screen on iPad: Hi, my favorite couple! with Draw together right now and recent drawings.">
-    <div class="b">
-      <ul class="tags"><li>Team project</li><li>iPad</li><li>App Store</li></ul>
-      <h3>Coudle: drawing together for long-distance couples</h3>
-      <p>Couples draw on one live canvas over FaceTime and SharePlay, and their drawings become a song. I led desk research across 12 studies, research synthesis and all in-app copy, and grew its Instagram to 15K+ impressions in the first month.</p>
-      <span class="more">Read the full case study →</span>
+  <article class="coudle" data-for="pm ux data">
+    <div class="shots">
+      <img src="img/home.jpg" width="1400" height="1050" alt="Coudle home screen on iPad: Hi, my favorite couple! with Draw together right now and recent drawings.">
+      <img src="img/canvas.jpg" width="1400" height="1050" loading="lazy" alt="Coudle shared drawing canvas with brush tools.">
+      <img src="img/musicbox.jpg" width="1400" height="1050" loading="lazy" alt="Coudle Music Box with drawings hanging on a string of lights.">
     </div>
-  </a>
-  <div class="cards">
-    <article>
-      <h3>CineLog</h3>
-      <p class="meta">Solo project · iPhone · App Store · Apr–May 2026</p>
-      <p>A movie and TV diary app. I owned everything: concept, design, building it in SwiftUI and releasing it to the App Store on my own.</p>
+    <div class="b">
+      <p class="kind">Team project · iPad · Sep to Nov 2026</p>
+      <h3>Coudle, drawing together for long-distance couples</h3>
+      <p>Couples draw on one live canvas over FaceTime and SharePlay, and their drawings become a song they keep.</p>
+      <ul>
+        <li>Reworked a rejected first concept into one evidence-backed feature</li>
+        <li>Led desk research across 12 studies and the research synthesis</li>
+        <li>Wrote every word in the app and the demo storyboard</li>
+        <li>Ran the launch Instagram: 15K+ impressions in the first month</li>
+      </ul>
+      <div class="tagset"><span class="tag match" data-t="pm">Scope decisions</span><span class="tag match" data-t="ux">Research &amp; UX writing</span><span class="tag match" data-t="data">Evidence synthesis</span></div>
+      <div class="acts" style="margin-top:22px"><a class="btn" href="coudle.html">Read the case study</a><a class="btn line" href="https://apps.apple.com/id/app/coudle-couples-drawing-app/id6832904619">App Store</a></div>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article class="app" data-for="pm ux">
+      <div class="icon cine" aria-hidden="true"></div>
+      <div>
+        <p class="kind">Solo project · iPhone · Apr to May 2026</p>
+        <h3>CineLog</h3>
+        <p>A movie and TV diary for people who lose track of what they've watched. I owned all of it: the problem, the design, the SwiftUI build and the App Store release.</p>
+        <span class="shipped">On the App Store</span>
+        <div class="tagset"><span class="tag match" data-t="pm">End-to-end ownership</span><span class="tag match" data-t="ux">Flows &amp; build</span></div>
+      </div>
     </article>
-    <article>
-      <h3>Locab</h3>
-      <p class="meta">Personal project · iPhone · App Store · Nov 2026</p>
-      <p>Locks social apps until you pass an English vocabulary quiz, for Indonesians preparing for TOEFL, IELTS or daily English. I framed the problem from my own habits and iterated after testing: vocab packs per mode, one-field word entry and a learn mode.</p>
-    </article>
-    <article>
-      <h3>More Academy apps</h3>
-      <p class="meta">Team projects · Apple Developer Academy · 2026</p>
-      <p>Three more apps built in cross-functional teams, each taken from user research and interviews to a working SwiftUI build. Case studies coming soon.</p>
+    <article class="app" data-for="pm ux">
+      <div class="icon locab" aria-hidden="true">L</div>
+      <div>
+        <p class="kind">Personal project · iPhone · Nov 2026</p>
+        <h3>Locab</h3>
+        <p>Locks social apps until you pass a quick English vocabulary quiz, for Indonesians preparing for TOEFL, IELTS or daily English. After testing it on myself I added vocab packs per mode, one-field word entry and a learn mode.</p>
+        <span class="shipped">On the App Store</span>
+        <div class="tagset"><span class="tag match" data-t="pm">Problem framing</span><span class="tag match" data-t="ux">Iteration</span></div>
+      </div>
     </article>
   </div>
+  <p class="more">Three more Academy apps were built in cross-functional teams, each taken from interviews to a working SwiftUI build.</p>
 </div></section>
 
-<section class="band" id="experience"><div class="wrap two">
-  <div>
-    <p class="lab">Experience</p>
-    <h2>Where I've worked</h2>
-    <ol class="tl">
-      <li><div class="when">Mar 2026 – Present</div><h3>Junior iOS Developer <span>· Apple Developer Academy @UC Jakarta</span></h3>
-        <ul><li>Took 6 apps (5 in cross-functional teams, 1 solo) from user research to iOS builds; 3 are on the App Store.</li><li>Ran 8–10 user and stakeholder interviews and usability tests with 3–5 people per project.</li><li>Wrote user stories, tracked work in Jira and Confluence, built UI in SwiftUI.</li></ul></li>
-      <li><div class="when">Sep 2026 – Oct 2026</div><h3>AI Training Contributor <span>· Outlier (Scale AI), remote</span></h3>
-        <ul><li>Tested Indonesian speech-to-speech AI models and ranked paired responses on naturalness, helpfulness and clarity; 100+ tasks.</li></ul></li>
-      <li><div class="when">Oct 2025 – Feb 2026</div><h3>General Sales Intern <span>· Bank Negara Indonesia (BNI), KCU Jakarta Pusat</span></h3>
-        <ul><li>Opened 150+ accounts and products in 5 months across savings, loans, credit cards, BNI Griya and BNI Emerald.</li><li>Followed up leads by phone, WhatsApp, booths and field visits; kept the sales pipeline in Excel.</li></ul></li>
-      <li><div class="when">Jan 2024 – Oct 2024</div><h3>Personalized Ads Assessor <span>· TELUS Digital, remote</span></h3>
-        <ul><li>Rated online ads for relevance and quality against detailed guidelines for a global tech client.</li></ul></li>
-      <li><div class="when">Sep 2022 – Dec 2022</div><h3>Start-Up Trainee (MBKM) <span>· ALAMI Fintech Sharia</span></h3>
-        <ul><li>600-hour program at a Sharia P2P platform funding MSMEs: financing analysis, digital marketing, community.</li><li>Designed and pitched a product concept to raise Sharia capital-market literacy; scored 100/100 in soft-skill training.</li></ul></li>
+<section class="proc" id="process" data-for="pm ux data"><div class="wrap">
+  <h2 style="max-width:18ch">How a rejected idea became a shipped app</h2>
+  <p class="intro" style="margin-top:18px">Coudle's first concept was turned down at review because the evidence was weak. This is what we did next, and how I work on every project.</p>
+  <ol class="steps">
+    <li><h3>Read the research</h3><p>I went through 12 studies on long-distance relationships before we designed anything.</p></li>
+    <li><h3>Talk to people</h3><p>8–10 interviews and observation with couples living apart.</p></li>
+    <li><h3>Check every feature</h3><p>We put each feature next to the evidence and kept only the strongest.</p></li>
+    <li><h3>Test it</h3><p>Usability tests with 3–5 people before launch, then fixes.</p></li>
+    <li><h3>Ship it</h3><p>Released on the App Store, with 15K+ Instagram impressions in month one.</p></li>
+  </ol>
+  <blockquote>I learned to drop features I liked when the evidence was weak.<cite>What Coudle taught me</cite></blockquote>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Where I've worked</h2>
+  <div class="xp">
+    <ol class="jobs">
+      <li data-for="pm ux data"><div class="when">Mar 2026 – now</div><div><h3>Junior iOS Developer</h3><p class="org">Apple Developer Academy @UC, Jakarta</p>
+        <ul><li>Took 6 apps (5 in cross-functional teams, 1 solo) from user research to iOS builds; 3 are on the App Store.</li><li>Ran 8–10 interviews and usability tests with 3–5 people per project.</li><li>Wrote user stories, tracked work in Jira and Confluence, built UI in SwiftUI.</li></ul>
+        <div class="tagset"><span class="tag match" data-t="pm">Product</span><span class="tag match" data-t="ux">UX</span><span class="tag match" data-t="data">Research data</span></div></div></li>
+      <li data-for="data"><div class="when">Sep – Oct 2026</div><div><h3>AI Training Contributor</h3><p class="org">Outlier (Scale AI), remote</p>
+        <ul><li>Tested Indonesian speech-to-speech AI models and ranked paired responses on naturalness, helpfulness and clarity, with written rationales, across 100+ tasks.</li></ul>
+        <div class="tagset"><span class="tag match" data-t="data">Data quality</span></div></div></li>
+      <li data-for="mt data"><div class="when">Oct 2025 – Feb 2026</div><div><h3>General Sales Intern</h3><p class="org">Bank Negara Indonesia (BNI), KCU Jakarta Pusat</p>
+        <ul><li>Opened 150+ accounts and products in 5 months across savings, loans, credit cards, BNI Griya and BNI Emerald.</li><li>Followed up leads by phone, WhatsApp, booths and field visits; kept the pipeline and daily reports in Excel.</li></ul>
+        <div class="tagset"><span class="tag match" data-t="mt">Banking &amp; sales</span><span class="tag match" data-t="data">Excel reporting</span></div></div></li>
+      <li data-for="data"><div class="when">Jan – Oct 2024</div><div><h3>Personalized Ads Assessor</h3><p class="org">TELUS Digital, remote</p>
+        <ul><li>Rated online ads for relevance and quality against detailed guidelines for a global tech client.</li></ul>
+        <div class="tagset"><span class="tag match" data-t="data">Data quality</span></div></div></li>
+      <li data-for="pm mt"><div class="when">Sep – Dec 2022</div><div><h3>Start-Up Trainee (MBKM)</h3><p class="org">ALAMI Fintech Sharia</p>
+        <ul><li>600-hour program at a Sharia P2P platform funding MSMEs: financing analysis, digital marketing and community.</li><li>Designed and pitched a product concept to raise Sharia capital-market literacy; scored 100/100 in soft-skill training.</li></ul>
+        <div class="tagset"><span class="tag match" data-t="pm">Fintech product</span><span class="tag match" data-t="mt">Fintech</span></div></div></li>
     </ol>
-  </div>
-  <div class="side">
-    <p class="lab">Background</p>
-    <article><h3>Education</h3><ul><li><b>Universitas Airlangga</b>, Bachelor of Islamic Economics, GPA 3.62/4.00 (2020–2025)</li><li><b>University of Warsaw</b>, IISMA exchange, International Relations (Fall 2023)</li></ul></article>
-    <article><h3>Leadership</h3><ul><li>Event Coordinator, IDSC National Seminar: secured IDR 30M+ sponsorship, 250+ attendees, 95% satisfaction</li><li>Head of HRD, AcSES FEB UNAIR: KPI-based reviews across 5 divisions, 80% work-program completion</li></ul></article>
-    <article><h3>Awards</h3><ul><li>IISMA Co-Funding Awardee (2023)</li><li>SMART &amp; MY Scholarship, YBM BRI (2021–2023)</li><li>1st Winner, Islamic Economic Olympiad, FoSSEI East Java (2021)</li></ul></article>
-    <article><h3>Tools</h3><ul class="chips"><li>Jira</li><li>Confluence</li><li>Figma</li><li>Miro</li><li>Swift / SwiftUI</li><li>Xcode</li><li>App Store Connect</li><li>Excel</li><li>EViews</li><li>GitHub</li></ul></article>
-    <article><h3>Languages</h3><p style="margin:0">Indonesian and Javanese (native), English (professional), Malay (basic)</p></article>
+    <div class="side">
+      <div class="blk" data-for="mt data"><h3>Education</h3><ul><li><b>Universitas Airlangga</b>, Bachelor of Islamic Economics, GPA 3.62/4.00. Quantitative thesis on corporate governance and environmental disclosure.</li><li><b>University of Warsaw</b>, IISMA exchange, International Relations, fall 2023</li><li><b>Universiti Malaya</b>, short-term program in Shariah and economics, 2022</li></ul></div>
+      <div class="blk" data-for="mt"><h3>Leadership</h3><ul><li><b>Event Coordinator, IDSC National Seminar.</b> Secured IDR 30M+ in sponsorship; 250+ attendees, 95% satisfaction.</li><li><b>Head of HRD, AcSES FEB UNAIR.</b> KPI-based reviews across 5 divisions; 80% work-program completion.</li></ul></div>
+      <div class="blk" data-for="mt"><h3>Awards</h3><ul><li>IISMA Co-Funding Awardee, 2023</li><li>SMART &amp; MY Scholarship, YBM BRI, 2021–2023</li><li>1st Winner, Islamic Economic Olympiad, FoSSEI East Java, 2021</li></ul></div>
+      <div class="blk" data-for="data"><h3>Certificates</h3><ul><li>Career Essentials in Data Analysis, Microsoft and LinkedIn, 2026</li><li>RevoU Introduction to Data Analytics, 2024</li></ul></div>
+      <div class="blk"><h3>Tools</h3><ul class="chips"><li>Jira</li><li>Confluence</li><li>Figma</li><li>Miro</li><li>Swift and SwiftUI</li><li>Xcode</li><li>App Store Connect</li><li>Excel</li><li>EViews</li><li>Gretl</li><li>Bloomberg Terminal</li><li>GitHub</li></ul></div>
+      <div class="blk"><h3>Languages</h3><ul><li>Indonesian and Javanese, native</li><li>English, professional</li><li>Malay, basic</li></ul></div>
+    </div>
   </div>
 </div></section>
 
-<footer class="band contact" id="contact"><div class="wrap">
-  <p class="lab" style="color:var(--lilac)">Let's talk</p>
-  <h2>Open to product, UX and analyst roles</h2>
-  <p class="lead">Associate Product Manager, Product or Business Analyst, UX Researcher, or Management Trainee. Based in Jakarta, open to remote and relocation.</p>
-  <div class="row"><a class="btn" href="mailto:kamaludinchusen@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/chsnkamal">LinkedIn</a></div>
-  <small>kamaludinchusen@gmail.com · linkedin.com/in/chsnkamal · Jakarta, Indonesia</small>
-</div></footer>
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Let's talk about your team.</h2>
+  <p>I'm looking for Associate Product Manager, Product or Business Analyst, UX and Management Trainee roles. Based in Jakarta, open to remote and relocation.</p>
+  <div class="cta"><a class="btn" href="mailto:kamaludinchusen@gmail.com">Email me</a><a class="btn line" href="https://www.linkedin.com/in/chsnkamal">LinkedIn</a></div>
+  <small><a href="mailto:kamaludinchusen@gmail.com">kamaludinchusen@gmail.com</a> · linkedin.com/in/chsnkamal</small>
+</div></section>
+<footer><div class="wrap">Chusen Kamaludin, 2026</div></footer>
 
+<script>
+{
+const L={
+ all:{h:"I find the real problem, then ship the app that solves it.",
+  s:"I'm Chusen. I took 6 iOS apps from user research to working product and shipped 3 to the App Store. Before that I studied Islamic economics and sold banking products at BNI, so I think about users and about the business.",
+  p:[["6","iOS apps built, from research to working product"],["3","apps live on the App Store, one built solo"],["150+","accounts opened in 5 months at BNI"],["3.62","GPA in Islamic Economics, Universitas Airlangga"]]},
+ pm:{h:"I scope products realistically, because I build them too.",
+  s:"I run discovery with users, cut a concept down to what the evidence supports, and write the user stories. I also build in SwiftUI, so I know what a feature costs the engineers. My banking and Sharia fintech background helps me read the business side.",
+  p:[["6","apps taken from problem framing to working build"],["1","rejected concept turned into a shipped app"],["8–10","user interviews behind each project"],["600h","Sharia fintech program at ALAMI"]]},
+ ux:{h:"I design apps that start with listening.",
+  s:"I turn what people tell me in interviews into simple flows, then write the words that guide them through. I wrote all of Coudle's copy and built CineLog's screens myself.",
+  p:[["12","studies in Coudle's desk research"],["8–10","interviews per project"],["3–5","usability tests before each release"],["100%","of Coudle's in-app copy written by me"]]},
+ data:{h:"I turn messy evidence into a clear decision.",
+  s:"I studied economics with a quantitative thesis, kept sales pipelines in Excel at BNI, and judged AI model output for Outlier and TELUS Digital. At the Academy I linked every research finding to a design decision.",
+  p:[["100+","AI response evaluations at Outlier"],["15K+","Instagram impressions tracked for Coudle"],["1","quantitative thesis using EViews and Gretl"],["2","data analysis certificates, Microsoft & LinkedIn and RevoU"]]},
+ mt:{h:"Banking, fintech and leadership, with apps I shipped.",
+  s:"I sold BNI's retail products face to face, trained at a Sharia fintech, studied abroad through IISMA and led student organizations. I learn fast and I deliver.",
+  p:[["150+","accounts and products opened at BNI in 5 months"],["30M+","rupiah in sponsorship for a national seminar"],["80%","work-program completion as Head of HRD"],["IISMA","exchange at the University of Warsaw"]]}
+};
+const h=document.getElementById('h'),s=document.getElementById('s'),p=document.getElementById('p');
+const btns=[...document.querySelectorAll('.lens button')];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fill=k=>{h.textContent=L[k].h;s.textContent=L[k].s;p.innerHTML=L[k].p.map(([b,t])=>`<li><b>${b}</b><span>${t}</span></li>`).join('')};
+const apply=k=>{
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lens===k));
+  document.body.classList.toggle('focus',k!=='all');
+  document.querySelectorAll('[data-for]').forEach(el=>el.classList.toggle('on',el.dataset.for.split(' ').includes(k)));
+  document.querySelectorAll('.tag[data-t]').forEach(t=>t.classList.toggle('match',k==='all'||t.dataset.t===k));
+  if(reduce){fill(k);return}
+  [h,s,p].forEach(e=>e.classList.add('out'));
+  setTimeout(()=>{fill(k);[h,s,p].forEach(e=>e.classList.remove('out'))},230);
+  try{history.replaceState(null,'',k==='all'?location.pathname:'#'+k)}catch(e){}
+};
+btns.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.lens)));
+fill('all');
+const start=location.hash.slice(1);if(L[start]&&start!=='all')apply(start);
+}
+</script>
 </body>
 </html>
