@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chusen Kamaludin · Product, UX and Data</title>
-<meta name="description" content="Chusen Kamaludin: product-minded builder from Apple Developer Academy Jakarta. 6 iOS apps built, 3 on the App Store, with a banking and Sharia fintech background.">
+<meta name="claude:search" content="A personal portfolio site for an iOS product builder: app case studies with demo videos and swipeable screenshots, a role switch that rewrites the intro, a process timeline, experience, and data and product projects. Dark project bands over a light page with floating glass bubbles.">
+<meta name="description" content="Chusen Kamaludin: product-minded builder and Apple Developer Academy Jakarta alumnus. 6 iOS apps built, 3 on the App Store, with a banking and Sharia fintech background.">
 <meta property="og:title" content="Chusen Kamaludin · Product, UX and Data">
 <meta property="og:description" content="6 iOS apps built, 3 on the App Store. Product discovery, UX research and data, with a banking and fintech background.">
 <meta property="og:image" content="https://chusenkamal.github.io/img/home.jpg">
@@ -149,8 +150,37 @@ body.focus .on .tag.match{background:var(--cobalt);color:#fff}
 .p-coudle{background:linear-gradient(180deg,#1A1238 0%,#251a52 60%,#221b33 100%)!important}
 .p-cine{background:linear-gradient(180deg,#221b33 0%,#1d1b22 25%,#2A2530 75%,#183c37 100%)!important}
 .p-locab{background:linear-gradient(180deg,#183c37 0%,#0B5A4C 18%,#0E6A5B 70%,#14152B 100%)!important}
+.p-conf{background:linear-gradient(180deg,#14152B 0%,#1E2160 20%,#262A78 70%,#14152B 100%)!important}
 .dark{background:#14152B;color:#A9ABC6}
 .dark .more{border-color:#34365C;color:#A9ABC6;margin:0}
+.p-conf{background:linear-gradient(180deg,#14152B 0%,#1E2160 22%,#2B2F86 70%,#14152B 100%);color:#ECEEFF}
+.conficon{background:linear-gradient(150deg,#3B3FA8,#5856D6);color:#fff;display:grid;place-items:center;font:800 34px "Bricolage Grotesque"}
+.meter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.meter li{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);border-radius:16px;padding:16px 18px;margin:0}
+.meter b{display:block;font:700 18px "Bricolage Grotesque";margin-bottom:4px}
+.meter span{font-size:14.5px;opacity:.8}
+.meter li.wide{grid-column:1/-1}
+.note{font-size:14px;opacity:.7;margin-top:6px}
+/* learning */
+.learn{padding-block:clamp(56px,7vw,104px)}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.lcard{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 0 0 1px var(--line)}
+.lcard .k{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--cobalt);margin-bottom:8px}
+.lcard h3{font-size:22px;font-stretch:88%;margin-bottom:8px}
+.lcard p{font-size:15px;color:var(--soft);margin:0}
+.wip{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.wip li{border:1.5px dashed var(--line);border-radius:16px;padding:16px 18px}
+.wip b{display:block;font-size:16px;margin-bottom:4px}
+.wip span{font-size:14px;color:var(--soft)}
+.wip a{font-weight:600}
+.wip .st{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:#EEF1FF;color:var(--cobalt);margin-bottom:8px}
+@media(max-width:860px){.lgrid,.wip{grid-template-columns:1fr}.meter{grid-template-columns:1fr}}
+.cuth{font-size:24px;margin-top:56px;color:#fff}
+.cuts{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cuts li{background:#1D1F3C;border-radius:16px;padding:18px 20px;box-shadow:inset 0 0 0 1px #34365C}
+.cuts b{display:block;font:700 18px "Bricolage Grotesque";color:#fff;margin-bottom:6px}
+.cuts span{font-size:14.5px;color:#C3C5DE}
+@media(max-width:900px){.cuts{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cuts{grid-template-columns:1fr}}
 /* process */
 .proc{background:var(--ink);color:#ECEDF7}
 .proc .intro{color:#A9ABC6}
@@ -206,12 +236,13 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
   <a class="l" href="#work">Work</a>
   <a class="l" href="#process">Process</a>
   <a class="l" href="#experience">Experience</a>
+  <a class="l" href="#learning">Learning</a>
   <a class="btn" href="#contact">Contact</a>
 </div></nav>
 
 <canvas id="bubbles" aria-hidden="true"></canvas>
 <header class="hero" id="top"><div class="wrap" style="position:relative">
-  <p class="who"><span class="dot" aria-hidden="true"></span>Apple Developer Academy Jakarta, 2026 cohort. Open to work.</p>
+  <p class="who"><span class="dot" aria-hidden="true"></span>Apple Developer Academy alumnus, 2026 cohort. Open to work in Jakarta.</p>
   <div class="lens" role="group" aria-label="Choose the role you are hiring for">
     <span>I'm hiring for</span>
     <button type="button" data-lens="all" aria-pressed="true">Any role</button>
@@ -232,7 +263,7 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
 
 <section class="work" id="work"><div class="wrap">
   <h2>Apps I've shipped</h2>
-  <p class="intro" style="margin-top:18px">Three of my six Academy apps are live on the App Store. Each one started with a real problem, not with a feature list. Watch the demos, swipe the screens.</p>
+  <p class="intro" style="margin-top:18px">Three of my six Academy apps are live on the App Store, and Confidoo is a working prototype. Each one started with a real problem, not with a feature list. Watch the demos, swipe the screens.</p>
 </div>
 
 <div class="fade to-coudle" aria-hidden="true"></div>
@@ -330,7 +361,53 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
   </div>
 </div></article>
 
-<div class="dark"><div class="wrap"><p class="more">Three more Academy apps were built in cross-functional teams, each taken from interviews to a working SwiftUI build.</p></div></div>
+
+<article class="proj p-conf" id="confidoo" data-for="pm ux data"><div class="wrap">
+  <div class="phead">
+    <div class="picon conficon" aria-hidden="true">C</div>
+    <div><p class="kind">Academy project · iPhone · Mar to Apr 2026 · team research, solo build</p><h3>Confidoo</h3></div>
+  </div>
+  <div class="pgrid">
+    <div class="ptext">
+      <p class="pitch">Speaking up in a meeting is hard, and harder in a second language. Confidoo lets you rehearse the moment before it happens: pick a meeting moment, talk with two or three AI colleagues who react, ask follow-ups and sometimes interrupt, then see what changed.</p>
+      <h4>What it does</h4>
+      <ul>
+        <li>5 meeting moments: give a status update, disagree politely, ask a good question, pitch an idea, handle an interruption</li>
+        <li>11 scenarios set in an Indonesian office, from "Friday Batik Day" to "Ojek or MRT?", at Warm-up, Real and Tough levels</li>
+        <li>Practise in English or Bahasa Indonesia, with captions on</li>
+      </ul>
+      <h4>Research I designed by</h4>
+      <ul>
+        <li><b>Self-view is off by default.</b> Seeing your own face on a call adds "mirror anxiety" (Fauville et al., 2023).</li>
+        <li><b>One hint at most, none at Tough.</b> Live feedback helps until it distracts (Tanveer et al., 2015).</li>
+        <li><b>One next step, not praise.</b> Feedback works when it says what to do next (Hattie &amp; Timperley, 2007).</li>
+      </ul>
+      <div class="tagset"><span class="tag match" data-t="pm">Problem framing</span><span class="tag match" data-t="ux">Research-led design</span><span class="tag match" data-t="data">Metric design</span></div>
+    </div>
+    <div class="pmedia">
+      <div class="rail phone" tabindex="0" aria-label="Confidoo screens, scroll sideways">
+        <img src="img/confidoo/1-onboarding.jpg" width="414" height="899" alt="Rehearse with AI colleagues: they react, ask follow-ups and sometimes interrupt." loading="lazy">
+        <img src="img/confidoo/2-home.jpg" width="414" height="899" alt="Practice tab: an office map with five meeting tables to choose from." loading="lazy">
+        <img src="img/confidoo/3-room.jpg" width="414" height="899" alt="Give a status update: what you'll practise and the AI colleagues in the room." loading="lazy">
+        <img src="img/confidoo/4-prepare.jpg" width="414" height="899" alt="Prepare: goal, tips, level, language and live captions." loading="lazy">
+        <img src="img/confidoo/5-feedback.jpg" width="414" height="899" alt="Feedback after a rehearsal: confidence before and after, talk time, pace, filler words and pauses." loading="lazy">
+        <img src="img/confidoo/6-progress.jpg" width="414" height="899" alt="Progress: confidence across past rehearsals." loading="lazy">
+      </div>
+      <p class="note" style="margin-top:-6px">Simulator screenshots. The numbers on the feedback and progress screens are the app's built-in sample data.</p>
+      <h4 style="margin-top:8px">What every rehearsal measures</h4>
+      <ul class="meter">
+        <li class="wide"><b>Confidence, before and after</b><span>A 1–10 self-rating on both sides of the rehearsal: the outcome the app is built to move.</span></li>
+        <li><b>Talk share</b><span>How much of the meeting you spoke, measured from the microphone.</span></li>
+        <li><b>Pace</b><span>Words per minute from an on-device transcript.</span></li>
+        <li><b>Filler words</b><span>"Um", "uh", and Indonesian "eee" and "anu", compared with your last session.</span></li>
+        <li><b>Longest pause</b><span>The longest silence inside your turns.</span></li>
+      </ul>
+      <p class="note">Everything stays on the iPhone. Transcription uses Apple's on-device SpeechAnalyzer, and Apple Intelligence writes short coaching notes from your own words: what worked, what to try next and a stronger line to say.</p>
+    </div>
+  </div>
+</div></article>
+
+<div class="dark"><div class="wrap"><p class="more">My other Academy apps were built in cross-functional teams, each taken from interviews to a working SwiftUI build.</p></div></div>
 </section>
 
 
@@ -345,6 +422,14 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
     <li><h3>Ship it</h3><p>Released on the App Store, with 15K+ Instagram impressions in month one.</p></li>
   </ol>
   <blockquote>I learned to drop features I liked when the evidence was weak.<cite>What Coudle taught me</cite></blockquote>
+  <h3 class="cuth">What I cut, and why</h3>
+  <p class="intro" style="margin-top:8px;font-size:16px">Every app shipped on deadline because I said no to something. After each mentor review, any feature without evidence behind it went.</p>
+  <ul class="cuts">
+    <li><b>Coudle</b><span>Cut: our whole first concept, rejected at review. Rebuilt around one evidence-backed feature: drawing together live on FaceTime.</span></li>
+    <li><b>CineLog</b><span>Cut: social features. v1 shipped with just logging, ratings and a diary, so it stayed fast and simple.</span></li>
+    <li><b>Locab</b><span>Cut: streaks that reset to zero and "Wrong" screens. Locab is built never to shame, so it says "Not yet" instead.</span></li>
+    <li><b>Confidoo</b><span>Cut: the always-on self-view and live hints at the hardest level. Research showed both raise anxiety more than they help.</span></li>
+  </ul>
 </div></section>
 <div class="fade to-paper" aria-hidden="true"></div>
 
@@ -352,14 +437,14 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
   <h2>Where I've worked</h2>
   <div class="xp">
     <ol class="jobs">
-      <li data-for="pm ux data"><div class="when">Mar 2026 – now</div><div><h3>Junior iOS Developer</h3><p class="org">Apple Developer Academy @UC, Jakarta</p>
+      <li data-for="pm ux data"><div class="when">Mar – Dec 2026</div><div><h3>Junior iOS Developer</h3><p class="org">Apple Developer Academy @UC, Jakarta</p>
         <ul><li>Took 6 apps (5 in cross-functional teams, 1 solo) from user research to iOS builds; 3 are on the App Store.</li><li>Ran 8–10 interviews and usability tests with 3–5 people per project.</li><li>Wrote user stories, tracked work in Jira and Confluence, built UI in SwiftUI.</li></ul>
         <div class="tagset"><span class="tag match" data-t="pm">Product</span><span class="tag match" data-t="ux">UX</span><span class="tag match" data-t="data">Research data</span></div></div></li>
       <li data-for="data"><div class="when">Sep – Oct 2026</div><div><h3>AI Training Contributor</h3><p class="org">Outlier (Scale AI), remote</p>
         <ul><li>Tested Indonesian speech-to-speech AI models and ranked paired responses on naturalness, helpfulness and clarity, with written rationales, across 100+ tasks.</li></ul>
         <div class="tagset"><span class="tag match" data-t="data">Data quality</span></div></div></li>
       <li data-for="mt data"><div class="when">Oct 2025 – Feb 2026</div><div><h3>General Sales Intern</h3><p class="org">Bank Negara Indonesia (BNI), KCU Jakarta Pusat</p>
-        <ul><li>Opened 150+ accounts and products in 5 months across savings, loans, credit cards, BNI Griya and BNI Emerald.</li><li>Followed up leads by phone, WhatsApp, booths and field visits; kept the pipeline and daily reports in Excel.</li></ul>
+        <ul><li>Opened 150+ accounts and products in 5 months, reaching 110% of target, across savings, loans, credit cards, BNI Griya and BNI Emerald.</li><li>Followed up leads by phone, WhatsApp, booths and field visits; kept the pipeline and daily reports in Excel.</li></ul>
         <div class="tagset"><span class="tag match" data-t="mt">Banking &amp; sales</span><span class="tag match" data-t="data">Excel reporting</span></div></div></li>
       <li data-for="data"><div class="when">Jan – Oct 2024</div><div><h3>Personalized Ads Assessor</h3><p class="org">TELUS Digital, remote</p>
         <ul><li>Rated online ads for relevance and quality against detailed guidelines for a global tech client.</li></ul>
@@ -379,6 +464,20 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
   </div>
 </div></section>
 
+
+<section class="learn" id="learning"><div class="wrap">
+  <h2 style="max-width:20ch">What I'm learning now</h2>
+  <p class="intro" style="margin-top:18px">I finished Apple Developer Academy in December 2026. Now I'm applying for jobs and studying at the same time. My apps taught me to build and to listen to users; now I'm getting sharper at reading the numbers behind a product and a business.</p>
+  <div class="lgrid">
+    <div class="lcard"><p class="k">In progress, since Dec 2026</p><h3>Google Data Analytics Certificate</h3><p>On Coursera: spreadsheets, SQL, Tableau and R, and how to turn a business question into an analysis and a recommendation.</p></div>
+    <div class="lcard"><p class="k">Certified</p><h3>Career Essentials in Data Analysis</h3><p>Microsoft and LinkedIn, 2026. Before that, RevoU's Introduction to Data Analytics in 2024.</p></div>
+    <div class="lcard"><p class="k">Where it started</p><h3>A quantitative thesis</h3><p>Panel data on 40+ Indonesian listed companies over 5 years from Bloomberg Terminal, tested in EViews and Gretl: does corporate governance drive environmental disclosure? It's why business analytics and green finance are where I want to grow.</p></div>
+  </div>
+  <h3 style="margin-top:44px;font-size:22px">Data and product projects</h3>
+  <p class="intro" style="margin-top:8px;font-size:16px">Projects from what I'm learning, each starting from a real business question. Code and write-ups are on GitHub.</p>
+  <ul class="wip" id="wip"></ul>
+</div></section>
+
 <section class="contact" id="contact"><div class="wrap">
   <h2>Let's talk about your team.</h2>
   <p>I'm looking for Associate Product Manager, Product or Business Analyst, UX and Management Trainee roles. Based in Jakarta, open to remote and relocation.</p>
@@ -387,6 +486,19 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
 </div></section>
 <footer><div class="wrap">Chusen Kamaludin, 2026</div></footer>
 
+<script>
+{
+// Add a url when a project is published; the card then links to it.
+const WIP=[
+ {k:"SQL",t:"Which customers should a bank call?",d:"SQL (DuckDB) on a 41,188-customer term-deposit telemarketing campaign: who converts, and when an agent should stop calling.",url:"https://github.com/chusenkamal/analytics-portfolio/tree/main/bank-telemarketing-sql-analysis"},
+ {k:"A/B test",t:"Does moving a gate hurt retention?",d:"A/B test readout on 90,188 Cookie Cats players with a clear ship / don't-ship call, plus an experiment plan for Locab.",url:"https://github.com/chusenkamal/analytics-portfolio/tree/main/mobile-ab-test-retention"},
+ {k:"Green finance",t:"Can Indonesia hit its 2030 clean-power target?",d:"Our World in Data against JETP's 44% renewables goal: what drives emissions and how big a gap green finance has to fill.",url:"https://github.com/chusenkamal/analytics-portfolio/tree/main/indonesia-energy-transition-analysis"},
+ {k:"Product",t:"Two PRDs: privacy-first analytics and a green savings pocket",d:"One for Locab, one for a hypothetical digital bank: problem, users, scope, success metrics and risks.",url:"https://github.com/chusenkamal/analytics-portfolio/tree/main/product-docs"},
+ {k:"Research",t:"The desk research behind my Academy apps",d:"The studies behind CineLog, Locab, Coudle and Confidoo, and the decisions they led to.",url:""}
+];
+document.getElementById('wip').innerHTML=WIP.map(w=>`<li><span class="st">${w.url?w.k:w.k+' · in progress'}</span><b>${w.t}</b><span>${w.d}</span>${w.url?` <a href="${w.url}">Open →</a>`:''}</li>`).join('');
+}
+</script>
 <script>
 {
 const L={
@@ -400,8 +512,8 @@ const L={
   s:"I turn what people tell me in interviews into simple flows, then write the words that guide them through. I wrote all of Coudle's copy and built CineLog's screens myself.",
   p:[["12","studies in Coudle's desk research"],["8–10","interviews per project"],["3–5","usability tests before each release"],["100%","of Coudle's in-app copy written by me"]]},
  data:{h:"I turn messy evidence into a clear decision.",
-  s:"I studied economics with a quantitative thesis, kept sales pipelines in Excel at BNI, and judged AI model output for Outlier and TELUS Digital. At the Academy I linked every research finding to a design decision.",
-  p:[["100+","AI response evaluations at Outlier"],["15K+","Instagram impressions tracked for Coudle"],["1","quantitative thesis using EViews and Gretl"],["2","data analysis certificates, Microsoft & LinkedIn and RevoU"]]},
+  s:"I studied economics with a quantitative thesis on Bloomberg data, kept sales pipelines in Excel at BNI, and judged AI model output for Outlier and TELUS Digital. I design the metrics in my own apps, and I'm now taking the Google Data Analytics certificate.",
+  p:[["100+","AI response evaluations at Outlier"],["15K+","Instagram impressions tracked for Coudle"],["5","session metrics designed for Confidoo"],["2","data analysis certificates, Microsoft & LinkedIn and RevoU"]]},
  mt:{h:"Banking, fintech and leadership, with apps I shipped.",
   s:"I sold BNI's retail products face to face, trained at a Sharia fintech, studied abroad through IISMA and led student organizations. I learn fast and I deliver.",
   p:[["150+","accounts and products opened at BNI in 5 months"],["30M+","rupiah in sponsorship for a national seminar"],["80%","work-program completion as Head of HRD"],["IISMA","exchange at the University of Warsaw"]]}
