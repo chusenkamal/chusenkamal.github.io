@@ -174,6 +174,12 @@ body.focus .on .tag.match{background:var(--cobalt);color:#fff}
 .wip a{font-weight:600}
 .wip .st{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:#EEF1FF;color:var(--cobalt);margin-bottom:8px}
 @media(max-width:860px){.lgrid,.wip{grid-template-columns:1fr}.meter{grid-template-columns:1fr}}
+.cuth{font-size:24px;margin-top:56px;color:#fff}
+.cuts{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cuts li{background:#1D1F3C;border-radius:16px;padding:18px 20px;box-shadow:inset 0 0 0 1px #34365C}
+.cuts b{display:block;font:700 18px "Bricolage Grotesque";color:#fff;margin-bottom:6px}
+.cuts span{font-size:14.5px;color:#C3C5DE}
+@media(max-width:900px){.cuts{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cuts{grid-template-columns:1fr}}
 /* process */
 .proc{background:var(--ink);color:#ECEDF7}
 .proc .intro{color:#A9ABC6}
@@ -415,6 +421,14 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
     <li><h3>Ship it</h3><p>Released on the App Store, with 15K+ Instagram impressions in month one.</p></li>
   </ol>
   <blockquote>I learned to drop features I liked when the evidence was weak.<cite>What Coudle taught me</cite></blockquote>
+  <h3 class="cuth">What I cut, and why</h3>
+  <p class="intro" style="margin-top:8px;font-size:16px">Every app shipped on deadline because I said no to something. After each mentor review, any feature without evidence behind it went.</p>
+  <ul class="cuts">
+    <li><b>Coudle</b><span>Cut: our whole first concept, rejected at review. Rebuilt around one evidence-backed feature: drawing together live on FaceTime.</span></li>
+    <li><b>CineLog</b><span>Cut: social features. v1 shipped with just logging, ratings and a diary, so it stayed fast and simple.</span></li>
+    <li><b>Locab</b><span>Cut: streaks that reset to zero and "Wrong" screens. Locab is built never to shame, so it says "Not yet" instead.</span></li>
+    <li><b>Confidoo</b><span>Cut: the always-on self-view and live hints at the hardest level. Research showed both raise anxiety more than they help.</span></li>
+  </ul>
 </div></section>
 <div class="fade to-paper" aria-hidden="true"></div>
 
