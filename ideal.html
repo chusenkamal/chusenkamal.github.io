@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>IDEAL BENCHMARK · Chusen Kamaludin portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Ideal-benchmark version of the portfolio. Not linked from the live site.
+   Structure follows what PM/UX/data hiring guides and strong portfolios share:
+   positioning + proof numbers up top, 3 deep case studies (TL;DR, problem, research,
+   trade-offs, outcome, learnings), product artifacts (PRD, teardown, metric tree),
+   data projects, social proof, writing, about, contact. Yellow = dummy, blue = unconfirmed estimate. */
+:root{--paper:#F2F3F7;--card:#fff;--ink:#14152B;--soft:#555872;--line:#D8DAE6;--cobalt:#2E4BF0;--cobalt-ink:#1F37C9;--mint:#0E9F75;--night:#1A1238;--dummy:#FFE45C;--est:#9EE7F2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:radial-gradient(1100px 650px at 85% -10%,#E4E0FF 0%,transparent 60%),radial-gradient(900px 600px at -10% 25%,#DDF3EC 0%,transparent 55%),var(--paper);background-attachment:fixed;color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,56px);font-weight:760;font-stretch:80%;letter-spacing:-.02em}
+h3{font-size:clamp(26px,3vw,38px);font-weight:740;font-stretch:85%;letter-spacing:-.015em}
+h4{font-size:19px;font-weight:700;margin:26px 0 8px}
+p{margin:0 0 14px}
+a{color:var(--cobalt-ink);text-underline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,20px)}
+section{padding-block:clamp(56px,8vw,112px)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt-ink);margin-bottom:12px}
+.intro{max-width:62ch;color:var(--soft);font-size:18px;margin-top:14px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+
+/* dummy markers */
+.dm{background:var(--dummy);border-radius:4px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.es{background:var(--est);border-radius:4px;padding:0 3px}
+.dmb{position:relative;outline:2px dashed #E0B800;outline-offset:6px;border-radius:14px}
+.dmb::before{content:"DUMMY";position:absolute;top:-16px;right:14px;z-index:2;font:700 11px/1 "Instrument Sans";letter-spacing:.08em;background:var(--dummy);color:#5a4a00;padding:5px 8px;border-radius:6px}
+.bench{position:sticky;top:0;z-index:20;background:#1B1C33;color:#fff;font-size:14px}
+.bench .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;min-height:44px;padding-block:6px}
+.bench b{color:var(--dummy)}
+.bench .k{display:inline-flex;align-items:center;gap:6px}
+.bench .sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.bench a{color:#C9D2FF}
+
+nav{position:sticky;top:44px;z-index:10;background:color-mix(in srgb,var(--paper) 75%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px}
+nav a.l:hover{color:var(--ink)}
+@media(max-width:860px){nav a.l{display:none}}
+@media(max-width:760px){.bench{position:static}nav{top:0}html{scroll-padding-top:70px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.btn:hover{background:var(--cobalt)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+nav .btn{min-height:38px;padding:0 14px}
+
+/* hero */
+.hero{padding-top:clamp(40px,6vw,80px)}
+.avail{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--soft);margin-bottom:22px}
+.avail i{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px color-mix(in srgb,var(--mint) 20%,transparent)}
+.hero h1{font-size:clamp(40px,6.2vw,88px);font-weight:780;font-stretch:84%;letter-spacing:-.022em;line-height:.98;max-width:17ch}
+.hero .sum{font-size:clamp(18px,1.7vw,21px);color:var(--soft);max-width:58ch;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
+.stat b{display:block;font-family:"Bricolage Grotesque";font-size:clamp(30px,3.4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.stat span{display:block;font-size:14.5px;color:var(--soft);margin-top:8px}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.logos{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:38px;color:var(--soft);font-size:14px}
+.logos strong{font-family:"Bricolage Grotesque";font-size:17px;color:var(--ink);font-weight:700}
+
+/* case studies */
+.case{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,48px);margin-top:36px}
+.case .top{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.case .top img{width:64px;height:64px;border-radius:15px;flex:none}
+.case .kind{font-size:14px;color:var(--soft);margin:0 0 4px}
+.oneliner{font-size:clamp(19px,1.8vw,22px);max-width:60ch}
+.tldr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:22px 0 8px}
+.tldr div{background:#F7F8FC;padding:12px 14px;font-size:14.5px}
+.tldr small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin-bottom:3px}
+@media(max-width:860px){.tldr{grid-template-columns:1fr 1fr}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:10px}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+.cgrid ul{padding-left:20px;margin:0 0 10px}
+.cgrid li{margin-bottom:6px}
+.quote{border-left:3px solid var(--cobalt);padding:6px 0 6px 16px;margin:12px 0;color:var(--soft);font-style:italic}
+.impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:10px;margin:8px 0 6px}
+.impact div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.impact b{display:block;font-family:"Bricolage Grotesque";font-size:28px;font-weight:800;line-height:1}
+.impact span{font-size:13.5px;color:var(--soft)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba figure{margin:0}
+.ba figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.shot{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#EEF0F6}
+.ph{display:grid;place-items:center;aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#FFF6C2 0 12px,#FFEE99 12px 24px);color:#5a4a00;font-weight:600;font-size:14px;text-align:center;padding:12px}
+.trade{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 10px}
+.trade th,.trade td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.trade th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+video{width:100%;border-radius:12px;display:block;background:#000}
+
+/* artifacts */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column}
+.card .type{font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--cobalt-ink)}
+.card h3{font-size:24px;margin:8px 0 10px}
+.card p{color:var(--soft);font-size:15.5px}
+.card .more{margin-top:auto;align-self:flex-start;font-weight:600;font-size:15px}
+.tree{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#F7F8FC;border-radius:10px;padding:12px;white-space:pre;overflow:auto;line-height:1.5;margin-bottom:12px;color:var(--ink)}
+.chart{background:#F7F8FC;border-radius:10px;padding:10px;margin-bottom:12px}
+
+/* experience */
+.tl{list-style:none;padding:0;margin:30px 0 0;border-top:1.5px solid var(--ink)}
+.tl>li{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl .when{color:var(--soft);font-size:15px}
+.tl h4{margin:0 0 2px;font-size:20px}
+.tl .org{color:var(--soft);font-size:15px;margin-bottom:6px}
+.tl ul{margin:0;padding-left:20px;font-size:15.5px}
+@media(max-width:700px){.tl>li{grid-template-columns:1fr;gap:4px}}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+.quotes blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;font-size:16.5px}
+.quotes cite{display:block;margin-top:14px;font-style:normal;font-size:14px;color:var(--soft)}
+
+/* writing + about */
+.posts{list-style:none;padding:0;margin:28px 0 0}
+.posts li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:18px}
+.posts span{color:var(--soft);font-size:14px;white-space:nowrap}
+.about{display:grid;grid-template-columns:280px 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.about .ph{aspect-ratio:1}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.principles div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.principles b{display:block;font-family:"Bricolage Grotesque";font-size:18px;margin-bottom:4px}
+@media(max-width:600px){.principles{grid-template-columns:1fr}}
+.contact{background:var(--night);color:#fff;border-radius:28px;padding:clamp(28px,5vw,64px);margin-bottom:60px}
+.contact h2{color:#fff}
+.contact p{color:#C9C6E6}
+.contact .btn{background:#fff;color:var(--ink)}
+.contact .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.resumes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.resumes a,.resumes .rp{color:#fff;border:1px solid #4B4580;border-radius:10px;padding:8px 14px;text-decoration:none;font-size:15px}
+.resumes .rp{color:#5a4a00;background:var(--dummy);border-color:#E0B800;cursor:default}
+footer{color:var(--soft);font-size:14px;padding-bottom:40px}
+</style>
+</head>
+<body>
+
+<div class="bench" role="note"><div class="wrap">
+  <span><b>IDEAL BENCHMARK</b>, bukan situs live. Jangan dibagikan sampai dummy diganti fakta.</span>
+  <span class="k"><i class="sw" style="background:var(--dummy)"></i>kuning / garis putus = DUMMY</span>
+  <span class="k"><i class="sw" style="background:var(--est)"></i>biru = estimasi belum dikonfirmasi</span>
+  <span>Bandingkan dengan <a href="index.html">versi sekarang</a></span>
+</div></div>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">Chusen Kamaludin</a>
+  <a class="l" href="#work">Case studies</a>
+  <a class="l" href="#thinking">Product thinking</a>
+  <a class="l" href="#data">Data</a>
+  <a class="l" href="#experience">Experience</a>
+  <a class="l" href="#about">About</a>
+  <a class="btn" href="#contact">Résumé</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <p class="avail"><i></i>Open to Associate Product Manager roles in Jakarta fintech, from <span class="dm">January 2027</span></p>
+  <h1>I find the real user problem, then ship the product that fixes it.</h1>
+  <p class="sum">Product builder with 3 iOS apps on the App Store, a bank-sales background and a habit of testing before building. I run discovery, write the PRD, read the data and can build in SwiftUI myself, so engineers get specs that hold up.</p>
+  <div class="stats">
+    <div class="stat"><b>3</b><span>apps shipped to the App Store as product lead</span></div>
+    <div class="stat"><b class="dm">2,400+</b><span>downloads across my apps</span></div>
+    <div class="stat"><b class="dm">+27 pts</b><span>onboarding completion after usability fixes (Coudle)</span></div>
+    <div class="stat"><b>150+</b><span>banking products sold at BNI in 5 months</span></div>
+  </div>
+  <div class="cta">
+    <a class="btn" href="#work">See case studies</a>
+    <a class="btn line" href="#contact">Download résumé</a>
+    <a class="btn line" href="https://linkedin.com/in/chsnkamal">LinkedIn</a>
+  </div>
+  <div class="logos">Worked or trained with <strong>Apple Developer Academy</strong><strong>BNI</strong><strong>ALAMI Sharia</strong><strong>Scale AI (Outlier)</strong><strong>Universitas Airlangga</strong><strong>University of Warsaw</strong></div>
+</div></header>
+
+<!-- ===================== CASE STUDIES ===================== -->
+<section id="work"><div class="wrap">
+  <p class="eyebrow">Selected work</p>
+  <h2>Three products, told as decisions, not screens.</h2>
+  <p class="intro">Each case study follows the same shape: the problem and why it mattered, what research showed, what I cut and why, what shipped and what moved.</p>
+
+  <!-- Coudle -->
+  <article class="case" id="coudle">
+    <div class="top"><img src="img/icon.jpg" alt=""><div><p class="kind">Team project · iPad · Sep to Nov 2026 · App Store</p><h3>Coudle: from a rejected pitch to one feature couples actually use</h3></div></div>
+    <p class="oneliner">Long-distance couples call daily but rarely <em>do</em> something together. We rebuilt a rejected concept around one live shared canvas on FaceTime.</p>
+    <div class="tldr">
+      <div><small>My role</small>Product &amp; research lead, UX writer</div>
+      <div><small>Team</small><span class="es">6</span> (3 dev, 2 design, me)</div>
+      <div><small>Timeline</small>10 weeks</div>
+      <div><small>Methods</small>12 desk studies, <span class="es">8–10</span> interviews, <span class="es">3–5</span> tests per build</div>
+      <div><small>Outcome</small><span class="dm">SUS 62 → 84</span>, 15K+ launch impressions</div>
+    </div>
+    <div class="cgrid">
+      <div>
+        <h4>1 · Problem</h4>
+        <p>Our first concept was rejected at mentor review: it solved a problem nobody in our interviews described. We had 4 weeks left to find a real one.</p>
+        <h4>2 · What research showed</h4>
+        <ul>
+          <li>Couples said video calls feel like "reporting", not spending time together.</li>
+          <li>Shared activities (games, watch parties) fail when one partner is tired.</li>
+          <li>Low-effort creative play was the only activity both partners enjoyed after work.</li>
+        </ul>
+        <p class="quote dm">"We just stare at each other on FaceTime. I wish we could do something with our hands." Interviewee, 24, Jakarta–Surabaya couple</p>
+        <h4>3 · Decisions and trade-offs</h4>
+        <table class="trade"><tr><th>Option</th><th>Decision</th><th>Why</th></tr>
+          <tr><td>Couple games</td><td>Cut</td><td>High effort, 2 of <span class="es">8</span> interviewees would play weekly</td></tr>
+          <tr><td>Shared canvas on FaceTime</td><td>Build</td><td>Every couple tested it in the first session</td></tr>
+          <tr><td>Drawings turned into a song</td><td>Keep, small</td><td>Gives a keepsake; reuses existing audio kit</td></tr></table>
+        <h4>4 · Impact</h4>
+        <div class="impact">
+          <div><b class="dm">54→81%</b><span>onboarding completion after cutting 3 steps</span></div>
+          <div><b class="dm">40s</b><span>to first drawing, down from 95s</span></div>
+          <div><b>15K+</b><span>Instagram impressions in launch month</span></div>
+        </div>
+        <h4>5 · What I'd do next</h4>
+        <p><span class="dm">Add an async mode for couples in different time zones; 5 of 12 testers asked for it. Measure weekly active couples as the north star.</span></p>
+      </div>
+      <div>
+        <figure style="margin:0 0 14px"><video controls preload="none" playsinline poster="media/coudle-demo.jpg"><source src="media/coudle-demo.mp4" type="video/mp4"></video></figure>
+        <div class="ba">
+          <figure><div class="ph">BEFORE screen: onboarding v1 (7 steps). Upload screenshot</div><figcaption>Before: 7-step setup</figcaption></figure>
+          <figure><img class="shot" src="img/home.jpg" alt="Coudle home after redesign"><figcaption>After: draw together in one tap</figcaption></figure>
+        </div>
+        <figure style="margin:14px 0 0"><img class="shot" src="img/research.jpg" alt="Research synthesis board"><figcaption>Insight table linking each finding to a design decision</figcaption></figure>
+      </div>
+    </div>
+    <div class="acts"><a class="btn" href="coudle.html">Full case study</a><a class="btn line" href="https://apps.apple.com/id/app/coudle-couples-drawing-app/id6832904619">App Store</a></div>
+  </article>
+
+  <!-- Locab -->
+  <article class="case" id="locab">
+    <div class="top"><img src="img/locab-icon.png" alt=""><div><p class="kind">Solo founder · iPhone · live since 23 Nov 2026</p><h3>Locab: turning doom-scrolling into vocabulary practice</h3></div></div>
+    <p class="oneliner">Indonesians preparing for TOEFL or IELTS lose study time to social apps. Locab blocks them during focus hours; opening one early costs a few English words.</p>
+    <div class="tldr">
+      <div><small>My role</small>Everything: research, design, SwiftUI, launch</div>
+      <div><small>Team</small>Solo</div>
+      <div><small>Timeline</small><span class="dm">5 weeks</span></div>
+      <div><small>Stack</small>Screen Time API, SM-2, <span class="dm">TelemetryDeck</span></div>
+      <div><small>Outcome</small><span class="dm">1,500 downloads, 32% D7 retention</span></div>
+    </div>
+    <div class="cgrid">
+      <div>
+        <h4>Problem framing</h4>
+        <p>Blockers fail because users simply turn them off. The hypothesis: make breaking the block cost something useful, not just annoying.</p>
+        <h4>Experiment</h4>
+        <div class="dmb" style="padding:14px 16px;margin:10px 0 14px">
+          <p style="margin:0"><b>A/B test, 2 weeks, n=600.</b> A: fixed 5 words to unlock. B: cost grows the earlier you break the block. B kept <b>+18%</b> more focus sessions intact and had no extra uninstalls, so B shipped.</p>
+        </div>
+        <h4>Metric tree</h4>
+        <div class="dmb" style="margin:10px 0 14px"><div class="tree" style="margin:0">North star: focus minutes protected / week
+├─ Activation: % set a schedule on day 1   (61%)
+├─ Engagement: urges resisted / user / week (9.4)
+└─ Learning: words reaching "mature"       (+120 / mo)</div></div>
+        <h4>Iterations from self-testing</h4>
+        <ul><li>One-field word entry instead of three</li><li>Vocab packs per mode (TOEFL, IELTS, daily)</li><li>Learn mode, so the quiz feels like practice, not punishment</li></ul>
+      </div>
+      <div>
+        <figure style="margin:0 0 14px"><video controls preload="none" playsinline poster="media/locab-promo.jpg"><source src="media/locab-promo.mp4" type="video/mp4"></video></figure>
+        <div class="ba"><img class="shot" src="img/locab/unlock.jpg" alt="Unlock screen"><img class="shot" src="img/locab/stats.jpg" alt="Stats screen"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CineLog -->
+  <article class="case" id="cinelog">
+    <div class="top"><img src="img/cinelog-icon.png" alt=""><div><p class="kind">Solo · iPhone · Apr to May 2026, v1.1 Nov 2026 · App Store</p><h3>CineLog: a movie diary scoped to what people actually do</h3></div></div>
+    <p class="oneliner">Viewers forget what they watched and can't decide what's next. I kept v1 to logging, ratings and a diary, and left social features out.</p>
+    <div class="tldr">
+      <div><small>My role</small>Solo: discovery to release</div>
+      <div><small>Timeline</small><span class="es">6 weeks</span> to v1</div>
+      <div><small>Research</small><span class="dm">9 interviews, 1 survey (n=74)</span></div>
+      <div><small>Key cut</small>Social feed</div>
+      <div><small>Outcome</small><span class="dm">4.6★, 38% use Surprise Me weekly</span></div>
+    </div>
+    <div class="cgrid">
+      <div>
+        <h4>Insight that changed v1.1</h4>
+        <p><span class="dm">Survey: 68% open a movie app to decide what to watch, not to log.</span> So v1.1 opened Surprise Me to everyone and added onboarding.</p>
+        <h4>Prioritisation (RICE)</h4>
+        <table class="trade dmb"><tr><th>Feature</th><th>RICE</th><th>Call</th></tr>
+          <tr><td>Surprise Me for all</td><td>420</td><td>Ship v1.1</td></tr>
+          <tr><td>Onboarding</td><td>310</td><td>Ship v1.1</td></tr>
+          <tr><td>Friends feed</td><td>45</td><td>Not now</td></tr></table>
+      </div>
+      <div><div class="ba"><img class="shot" src="img/cinelog/1-surprise.jpg" alt="Surprise Me"><img class="shot" src="img/cinelog/4-diary.jpg" alt="Diary"></div></div>
+    </div>
+  </article>
+</div></section>
+
+<!-- ===================== PRODUCT THINKING ===================== -->
+<section id="thinking" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">Product thinking</p>
+  <h2>Work samples a hiring manager can read in 5 minutes.</h2>
+  <p class="intro">APM portfolios that get interviews usually show artifacts beyond shipped apps: a PRD, a teardown of a real product and a metric framework. All three below are placeholders for you to write.</p>
+  <div class="cards">
+    <div class="card dmb"><span class="type">PRD · fintech</span><h3>QRIS split-bill for a digital bank</h3><p>Problem, 12 user interviews, sizing, user stories, success metrics (split requests paid within 24h), risks and rollout plan. 4 pages.</p><a class="more" href="#">Read the PRD →</a></div>
+    <div class="card dmb"><span class="type">Teardown</span><h3>Why new users drop off in a bank app's e-KYC</h3><p>Walked through account opening on 3 Indonesian digital banks, timed each step, mapped 5 friction points and proposed 3 fixes with expected impact.</p><a class="more" href="#">Read the teardown →</a></div>
+    <div class="card dmb"><span class="type">Strategy memo</span><h3>Sharia investing for first-timers</h3><p>Builds on the ALAMI program: who the first-time Sharia investor is, jobs to be done, and an MVP experiment for a Rp10K starter portfolio.</p><a class="more" href="#">Read the memo →</a></div>
+  </div>
+</div></section>
+
+<!-- ===================== DATA ===================== -->
+<section id="data" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">Data</p>
+  <h2>Questions answered with SQL, Python and a chart.</h2>
+  <p class="intro">Each project starts from a business question, shows the cleaning steps, and ends with a recommendation.</p>
+  <div class="cards">
+    <div class="card dmb"><span class="type">SQL · Looker Studio</span><h3>Is P2P lending getting riskier?</h3>
+      <div class="chart"><svg viewBox="0 0 300 120" width="100%" role="img" aria-label="Dummy bar chart of TWP90 default rate by year"><g fill="#2E4BF0"><rect x="20" y="70" width="34" height="40"/><rect x="76" y="62" width="34" height="48"/><rect x="132" y="50" width="34" height="60"/><rect x="188" y="58" width="34" height="52"/><rect x="244" y="36" width="34" height="74"/></g><g font-size="10" fill="#555872" text-anchor="middle"><text x="37" y="119">2021</text><text x="93" y="119">2022</text><text x="149" y="119">2023</text><text x="205" y="119">2024</text><text x="261" y="119">2025</text><text x="261" y="30">2.9%</text></g></svg></div>
+      <p>OJK fintech-lending statistics, 60K rows, default rate (TWP90) by province and year.</p><a class="more" href="#">Dashboard + GitHub →</a></div>
+    <div class="card dmb"><span class="type">Python · scikit-learn</span><h3>Who defaults on a credit card?</h3><p>Logistic regression on 30K cardholders, AUC 0.78. Top 3 drivers turned into a collections playbook a bank could use.</p><a class="more" href="#">Notebook →</a></div>
+    <div class="card"><span class="type">EViews · Bloomberg</span><h3>Does governance drive green disclosure?</h3><p>Undergraduate thesis: panel data of <span class="es">40+</span> Indonesian listed firms over <span class="es">5</span> years, fixed-effects regressions. Defended in 2025.</p><a class="more dm" href="#">Thesis summary →</a></div>
+  </div>
+</div></section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">Experience</p>
+  <h2>Where I've worked.</h2>
+  <ul class="tl">
+    <li><div class="when">Mar – Dec 2026</div><div><h4>Junior iOS Developer, product lead role</h4><p class="org">Apple Developer Academy @UC, Jakarta</p><ul><li>Led discovery for 6 apps, shipped 3 to the App Store</li><li>Ran the backlog and sprints in Jira for a team of <span class="es">5–6</span></li></ul></div></li>
+    <li><div class="when">Oct 2025 – Feb 2026</div><div><h4>General Sales Intern</h4><p class="org">BNI, KCU Jakarta Pusat</p><ul><li>150+ accounts and products in 5 months, <span class="es">110% of target</span></li><li><span class="dm">Found WhatsApp follow-ups converted 2x better than cold calls</span></li></ul></div></li>
+    <li><div class="when">Sep – Oct 2026</div><div><h4>AI Training Contributor</h4><p class="org">Outlier (Scale AI), remote</p><ul><li>Evaluated 100+ paired AI voice responses for model training</li></ul></div></li>
+    <li><div class="when">Sep – Dec 2022</div><div><h4>Start-Up Trainee (MBKM)</h4><p class="org">ALAMI Fintech Sharia</p><ul><li>600-hour Sharia P2P program, 100/100 soft skills</li></ul></div></li>
+  </ul>
+</div></section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section id="voices" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">What people say</p>
+  <h2>Social proof from people I've worked with.</h2>
+  <div class="quotes">
+    <blockquote class="dmb">"Chusen was the one who brought the team back to the user every time we drifted. Our final app exists because he pushed us to kill the first idea."<cite>Mentor, Apple Developer Academy</cite></blockquote>
+    <blockquote class="dmb">"Fast learner who kept his pipeline cleaner than most full-time staff. He closed products other interns gave up on."<cite>Supervisor, BNI KCU Jakarta Pusat</cite></blockquote>
+    <blockquote class="dmb">"He writes specs engineers actually read: short, clear and with the edge cases already thought through."<cite>Teammate, iOS developer</cite></blockquote>
+  </div>
+</div></section>
+
+<!-- ===================== WRITING ===================== -->
+<section id="writing" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">Writing</p>
+  <h2>Notes on building products.</h2>
+  <ul class="posts dmb">
+    <li><a href="#">What a rejected pitch taught me about discovery</a><span>Medium · 5 min</span></li>
+    <li><a href="#">I sold 150 bank products. Here's what onboarding apps get wrong</a><span>LinkedIn · 4 min</span></li>
+    <li><a href="#">Designing a blocker people don't uninstall</a><span>Medium · 6 min</span></li>
+  </ul>
+</div></section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" style="padding-top:0"><div class="wrap about">
+  <div class="ph">Professional headshot (upload a photo)</div>
+  <div>
+    <p class="eyebrow">About</p>
+    <h2>Economist by training, builder by habit.</h2>
+    <p class="intro">I studied Islamic Economics at Universitas Airlangga (GPA 3.62), spent a semester at the University of Warsaw on IISMA, sold banking products at BNI and then learned to ship apps at Apple Developer Academy. Fintech is where those paths meet.</p>
+    <div class="principles">
+      <div><b>Evidence before features</b>Nothing goes in the backlog without a user quote or a number.</div>
+      <div><b>Cut early</b>A smaller app that ships beats a bigger one that doesn't.</div>
+      <div><b>Write it down</b>A one-page PRD saves a week of meetings.</div>
+      <div><b>Build to understand</b>I prototype in SwiftUI so I know what I'm asking engineers for.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== CONTACT ===================== -->
+<div class="wrap" id="contact"><div class="contact">
+  <h2>Hiring for product, UX or data in fintech?</h2>
+  <p>I reply within a day. Pick the résumé for your role.</p>
+  <div class="cta"><a class="btn" href="mailto:kamaludinchusen@gmail.com">Email me</a><a class="btn line" href="https://linkedin.com/in/chsnkamal">LinkedIn</a><a class="btn" style="background:var(--dummy);color:var(--ink)" href="#">GitHub (DUMMY)</a></div>
+  <div class="resumes" aria-label="Résumé placeholders, files not linked yet"><span class="rp">Résumé · Product (DUMMY link)</span><span class="rp">Résumé · UX (DUMMY link)</span><span class="rp">Résumé · Data (DUMMY link)</span><span class="rp">Résumé · Management Trainee (DUMMY link)</span></div>
+</div></div>
+<footer class="wrap">Benchmark page, built 12 Dec 2026. Not linked from the live site.</footer>
+</body>
+</html>
